@@ -3,7 +3,7 @@ package repository
 import (
 	"context"
 
-	"github.com/foruww/mint-back/pkg/models"
+	"github.com/KontoraI/mint-back/pkg/models"
 	"github.com/jmoiron/sqlx"
 )
 

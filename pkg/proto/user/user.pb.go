@@ -7,11 +7,13 @@
 package userpb
 
 import (
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
+
+	common "github.com/KontoraI/mint-back/pkg/proto/common"
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -21,75 +23,16 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type User struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
-	AvatarUrl     string                 `protobuf:"bytes,3,opt,name=avatar_url,json=avatarUrl,proto3" json:"avatar_url,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *User) Reset() {
-	*x = User{}
-	mi := &file_pkg_proto_user_user_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *User) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*User) ProtoMessage() {}
-
-func (x *User) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_user_user_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use User.ProtoReflect.Descriptor instead.
-func (*User) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_user_user_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *User) GetId() int64 {
-	if x != nil {
-		return x.Id
-	}
-	return 0
-}
-
-func (x *User) GetUsername() string {
-	if x != nil {
-		return x.Username
-	}
-	return ""
-}
-
-func (x *User) GetAvatarUrl() string {
-	if x != nil {
-		return x.AvatarUrl
-	}
-	return ""
-}
-
 type GetFriendsListRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetFriendsListRequest) Reset() {
 	*x = GetFriendsListRequest{}
-	mi := &file_pkg_proto_user_user_proto_msgTypes[1]
+	mi := &file_pkg_proto_user_user_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -101,7 +44,7 @@ func (x *GetFriendsListRequest) String() string {
 func (*GetFriendsListRequest) ProtoMessage() {}
 
 func (x *GetFriendsListRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_user_user_proto_msgTypes[1]
+	mi := &file_pkg_proto_user_user_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -114,19 +57,26 @@ func (x *GetFriendsListRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFriendsListRequest.ProtoReflect.Descriptor instead.
 func (*GetFriendsListRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_user_user_proto_rawDescGZIP(), []int{1}
+	return file_pkg_proto_user_user_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *GetFriendsListRequest) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
 }
 
 type GetFriendsListResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Friends       []*User                `protobuf:"bytes,1,rep,name=friends,proto3" json:"friends,omitempty"`
+	Friends       []*common.User         `protobuf:"bytes,1,rep,name=friends,proto3" json:"friends,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetFriendsListResponse) Reset() {
 	*x = GetFriendsListResponse{}
-	mi := &file_pkg_proto_user_user_proto_msgTypes[2]
+	mi := &file_pkg_proto_user_user_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -138,7 +88,7 @@ func (x *GetFriendsListResponse) String() string {
 func (*GetFriendsListResponse) ProtoMessage() {}
 
 func (x *GetFriendsListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_user_user_proto_msgTypes[2]
+	mi := &file_pkg_proto_user_user_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -151,10 +101,10 @@ func (x *GetFriendsListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFriendsListResponse.ProtoReflect.Descriptor instead.
 func (*GetFriendsListResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_user_user_proto_rawDescGZIP(), []int{2}
+	return file_pkg_proto_user_user_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *GetFriendsListResponse) GetFriends() []*User {
+func (x *GetFriendsListResponse) GetFriends() []*common.User {
 	if x != nil {
 		return x.Friends
 	}
@@ -164,13 +114,14 @@ func (x *GetFriendsListResponse) GetFriends() []*User {
 type UpdateAvatarRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Key           string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	UserId        int64                  `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UpdateAvatarRequest) Reset() {
 	*x = UpdateAvatarRequest{}
-	mi := &file_pkg_proto_user_user_proto_msgTypes[3]
+	mi := &file_pkg_proto_user_user_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -182,7 +133,7 @@ func (x *UpdateAvatarRequest) String() string {
 func (*UpdateAvatarRequest) ProtoMessage() {}
 
 func (x *UpdateAvatarRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_user_user_proto_msgTypes[3]
+	mi := &file_pkg_proto_user_user_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -195,7 +146,7 @@ func (x *UpdateAvatarRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAvatarRequest.ProtoReflect.Descriptor instead.
 func (*UpdateAvatarRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_user_user_proto_rawDescGZIP(), []int{3}
+	return file_pkg_proto_user_user_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *UpdateAvatarRequest) GetKey() string {
@@ -205,27 +156,35 @@ func (x *UpdateAvatarRequest) GetKey() string {
 	return ""
 }
 
-type UpdateAvaterResponse struct {
+func (x *UpdateAvatarRequest) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+type UpdateAvatarResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *UpdateAvaterResponse) Reset() {
-	*x = UpdateAvaterResponse{}
-	mi := &file_pkg_proto_user_user_proto_msgTypes[4]
+func (x *UpdateAvatarResponse) Reset() {
+	*x = UpdateAvatarResponse{}
+	mi := &file_pkg_proto_user_user_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *UpdateAvaterResponse) String() string {
+func (x *UpdateAvatarResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*UpdateAvaterResponse) ProtoMessage() {}
+func (*UpdateAvatarResponse) ProtoMessage() {}
 
-func (x *UpdateAvaterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_user_user_proto_msgTypes[4]
+func (x *UpdateAvatarResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_proto_user_user_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -236,20 +195,28 @@ func (x *UpdateAvaterResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use UpdateAvaterResponse.ProtoReflect.Descriptor instead.
-func (*UpdateAvaterResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_user_user_proto_rawDescGZIP(), []int{4}
+// Deprecated: Use UpdateAvatarResponse.ProtoReflect.Descriptor instead.
+func (*UpdateAvatarResponse) Descriptor() ([]byte, []int) {
+	return file_pkg_proto_user_user_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *UpdateAvatarResponse) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
 }
 
 type DeleteAvatarRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DeleteAvatarRequest) Reset() {
 	*x = DeleteAvatarRequest{}
-	mi := &file_pkg_proto_user_user_proto_msgTypes[5]
+	mi := &file_pkg_proto_user_user_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -261,7 +228,7 @@ func (x *DeleteAvatarRequest) String() string {
 func (*DeleteAvatarRequest) ProtoMessage() {}
 
 func (x *DeleteAvatarRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_user_user_proto_msgTypes[5]
+	mi := &file_pkg_proto_user_user_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -274,19 +241,27 @@ func (x *DeleteAvatarRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAvatarRequest.ProtoReflect.Descriptor instead.
 func (*DeleteAvatarRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_user_user_proto_rawDescGZIP(), []int{5}
+	return file_pkg_proto_user_user_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *DeleteAvatarRequest) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
 }
 
 type DeleteAvatarResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	OldKey        string                 `protobuf:"bytes,1,opt,name=oldKey,proto3" json:"oldKey,omitempty"`
+	OldKey        string                 `protobuf:"bytes,1,opt,name=old_key,json=oldKey,proto3" json:"old_key,omitempty"`
+	UserId        int64                  `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DeleteAvatarResponse) Reset() {
 	*x = DeleteAvatarResponse{}
-	mi := &file_pkg_proto_user_user_proto_msgTypes[6]
+	mi := &file_pkg_proto_user_user_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -298,7 +273,7 @@ func (x *DeleteAvatarResponse) String() string {
 func (*DeleteAvatarResponse) ProtoMessage() {}
 
 func (x *DeleteAvatarResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_user_user_proto_msgTypes[6]
+	mi := &file_pkg_proto_user_user_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -311,7 +286,7 @@ func (x *DeleteAvatarResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAvatarResponse.ProtoReflect.Descriptor instead.
 func (*DeleteAvatarResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_user_user_proto_rawDescGZIP(), []int{6}
+	return file_pkg_proto_user_user_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *DeleteAvatarResponse) GetOldKey() string {
@@ -321,31 +296,37 @@ func (x *DeleteAvatarResponse) GetOldKey() string {
 	return ""
 }
 
+func (x *DeleteAvatarResponse) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
 var File_pkg_proto_user_user_proto protoreflect.FileDescriptor
 
 const file_pkg_proto_user_user_proto_rawDesc = "" +
 	"\n" +
-	"\x19pkg/proto/user/user.proto\x12\x04user\"Q\n" +
-	"\x04User\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1a\n" +
-	"\busername\x18\x02 \x01(\tR\busername\x12\x1d\n" +
-	"\n" +
-	"avatar_url\x18\x03 \x01(\tR\tavatarUrl\"\x17\n" +
-	"\x15GetFriendsListRequest\">\n" +
-	"\x16GetFriendsListResponse\x12$\n" +
-	"\afriends\x18\x01 \x03(\v2\n" +
-	".user.UserR\afriends\"'\n" +
+	"\x19pkg/proto/user/user.proto\x12\x04user\x1a\x1dpkg/proto/common/common.proto\"0\n" +
+	"\x15GetFriendsListRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\x03R\x06userId\"@\n" +
+	"\x16GetFriendsListResponse\x12&\n" +
+	"\afriends\x18\x01 \x03(\v2\f.common.UserR\afriends\"@\n" +
 	"\x13UpdateAvatarRequest\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\"\x16\n" +
-	"\x14UpdateAvaterResponse\"\x15\n" +
-	"\x13DeleteAvatarRequest\".\n" +
-	"\x14DeleteAvatarResponse\x12\x16\n" +
-	"\x06oldKey\x18\x01 \x01(\tR\x06oldKey2\xff\x02\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x17\n" +
+	"\auser_id\x18\x02 \x01(\x03R\x06userId\"/\n" +
+	"\x14UpdateAvatarResponse\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\x03R\x06userId\".\n" +
+	"\x13DeleteAvatarRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\x03R\x06userId\"H\n" +
+	"\x14DeleteAvatarResponse\x12\x17\n" +
+	"\aold_key\x18\x01 \x01(\tR\x06oldKey\x12\x17\n" +
+	"\auser_id\x18\x02 \x01(\x03R\x06userId2\xff\x02\n" +
 	"\vUserService\x12I\n" +
 	"\fGetFriendsIn\x12\x1b.user.GetFriendsListRequest\x1a\x1c.user.GetFriendsListResponse\x12K\n" +
 	"\x0eGetFriendsList\x12\x1b.user.GetFriendsListRequest\x1a\x1c.user.GetFriendsListResponse\x12J\n" +
 	"\rGetFriendsOut\x12\x1b.user.GetFriendsListRequest\x1a\x1c.user.GetFriendsListResponse\x12E\n" +
-	"\fUpdateAvatar\x12\x19.user.UpdateAvatarRequest\x1a\x1a.user.UpdateAvaterResponse\x12E\n" +
+	"\fUpdateAvatar\x12\x19.user.UpdateAvatarRequest\x1a\x1a.user.UpdateAvatarResponse\x12E\n" +
 	"\fDeleteAvatar\x12\x19.user.DeleteAvatarRequest\x1a\x1a.user.DeleteAvatarResponseB\x0fZ\r./user;userpbb\x06proto3"
 
 var (
@@ -360,28 +341,28 @@ func file_pkg_proto_user_user_proto_rawDescGZIP() []byte {
 	return file_pkg_proto_user_user_proto_rawDescData
 }
 
-var file_pkg_proto_user_user_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_pkg_proto_user_user_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_pkg_proto_user_user_proto_goTypes = []any{
-	(*User)(nil),                   // 0: user.User
-	(*GetFriendsListRequest)(nil),  // 1: user.GetFriendsListRequest
-	(*GetFriendsListResponse)(nil), // 2: user.GetFriendsListResponse
-	(*UpdateAvatarRequest)(nil),    // 3: user.UpdateAvatarRequest
-	(*UpdateAvaterResponse)(nil),   // 4: user.UpdateAvaterResponse
-	(*DeleteAvatarRequest)(nil),    // 5: user.DeleteAvatarRequest
-	(*DeleteAvatarResponse)(nil),   // 6: user.DeleteAvatarResponse
+	(*GetFriendsListRequest)(nil),  // 0: user.GetFriendsListRequest
+	(*GetFriendsListResponse)(nil), // 1: user.GetFriendsListResponse
+	(*UpdateAvatarRequest)(nil),    // 2: user.UpdateAvatarRequest
+	(*UpdateAvatarResponse)(nil),   // 3: user.UpdateAvatarResponse
+	(*DeleteAvatarRequest)(nil),    // 4: user.DeleteAvatarRequest
+	(*DeleteAvatarResponse)(nil),   // 5: user.DeleteAvatarResponse
+	(*common.User)(nil),            // 6: common.User
 }
 var file_pkg_proto_user_user_proto_depIdxs = []int32{
-	0, // 0: user.GetFriendsListResponse.friends:type_name -> user.User
-	1, // 1: user.UserService.GetFriendsIn:input_type -> user.GetFriendsListRequest
-	1, // 2: user.UserService.GetFriendsList:input_type -> user.GetFriendsListRequest
-	1, // 3: user.UserService.GetFriendsOut:input_type -> user.GetFriendsListRequest
-	3, // 4: user.UserService.UpdateAvatar:input_type -> user.UpdateAvatarRequest
-	5, // 5: user.UserService.DeleteAvatar:input_type -> user.DeleteAvatarRequest
-	2, // 6: user.UserService.GetFriendsIn:output_type -> user.GetFriendsListResponse
-	2, // 7: user.UserService.GetFriendsList:output_type -> user.GetFriendsListResponse
-	2, // 8: user.UserService.GetFriendsOut:output_type -> user.GetFriendsListResponse
-	4, // 9: user.UserService.UpdateAvatar:output_type -> user.UpdateAvaterResponse
-	6, // 10: user.UserService.DeleteAvatar:output_type -> user.DeleteAvatarResponse
+	6, // 0: user.GetFriendsListResponse.friends:type_name -> common.User
+	0, // 1: user.UserService.GetFriendsIn:input_type -> user.GetFriendsListRequest
+	0, // 2: user.UserService.GetFriendsList:input_type -> user.GetFriendsListRequest
+	0, // 3: user.UserService.GetFriendsOut:input_type -> user.GetFriendsListRequest
+	2, // 4: user.UserService.UpdateAvatar:input_type -> user.UpdateAvatarRequest
+	4, // 5: user.UserService.DeleteAvatar:input_type -> user.DeleteAvatarRequest
+	1, // 6: user.UserService.GetFriendsIn:output_type -> user.GetFriendsListResponse
+	1, // 7: user.UserService.GetFriendsList:output_type -> user.GetFriendsListResponse
+	1, // 8: user.UserService.GetFriendsOut:output_type -> user.GetFriendsListResponse
+	3, // 9: user.UserService.UpdateAvatar:output_type -> user.UpdateAvatarResponse
+	5, // 10: user.UserService.DeleteAvatar:output_type -> user.DeleteAvatarResponse
 	6, // [6:11] is the sub-list for method output_type
 	1, // [1:6] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
@@ -400,7 +381,7 @@ func file_pkg_proto_user_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pkg_proto_user_user_proto_rawDesc), len(file_pkg_proto_user_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

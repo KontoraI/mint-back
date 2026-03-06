@@ -5,7 +5,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/foruww/mint-back/pkg/jwtutil"
+	"github.com/KontoraI/mint-back/pkg/jwtutil"
 	"github.com/redis/go-redis/v9"
 	socketio "github.com/zishang520/socket.io/servers/socket/v3"
 )

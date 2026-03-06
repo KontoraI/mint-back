@@ -5,8 +5,9 @@ import (
 	"net/http"
 	"time"
 
-	_ "github.com/foruww/mint-back/docs"
-	authpb "github.com/foruww/mint-back/pkg/proto/auth"
+	_ "github.com/KontoraI/mint-back/docs"
+	"github.com/KontoraI/mint-back/pkg/models"
+	authpb "github.com/KontoraI/mint-back/pkg/proto/auth"
 	"github.com/gin-gonic/gin"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -121,7 +122,7 @@ func (h *Handler) signIn(c *gin.Context) {
 		AccessToken:  resp.AccessToken,
 		EncryptedKey: resp.EncryptedKey,
 		PublicKey:    resp.PublicKey,
-		User:         resp.User,
+		User:         *models.MapProtoToUser(resp.User),
 	})
 }
 
@@ -155,7 +156,7 @@ func (h *Handler) refreshToken(c *gin.Context) {
 
 	resp, err := h.services.Auth.RefreshToken(c.Request.Context(), &authpb.RefreshTokenRequest{
 		RefreshToken: refreshToken,
-		DeviceID:     RefreshTokenInput.DeviceID,
+		DeviceId:     RefreshTokenInput.DeviceID,
 	})
 
 	if err != nil {

@@ -5,8 +5,8 @@ import (
 
 	"log"
 
-	"github.com/foruww/mint-back/internal/user-service/handler"
-	userpb "github.com/foruww/mint-back/pkg/proto/user"
+	"github.com/KontoraI/mint-back/internal/user-service/handler"
+	userpb "github.com/KontoraI/mint-back/pkg/proto/user"
 	"google.golang.org/grpc"
 )
 

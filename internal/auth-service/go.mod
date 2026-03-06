@@ -1,4 +1,4 @@
-module github.com/foruww/mint-back/internal/auth-service
+module github.com/KontoraI/mint-back/internal/auth-service
 
 go 1.25.3
 

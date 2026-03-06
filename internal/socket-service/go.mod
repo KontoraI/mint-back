@@ -1,4 +1,4 @@
-module github.com/foruww/mint-back/internal/socket-service
+module github.com/KontoraI/mint-back/internal/socket-service
 
 go 1.25.3
 

@@ -3,7 +3,7 @@ package service
 import (
 	"context"
 
-	"github.com/foruww/mint-back/internal/user-service/repository"
+	"github.com/KontoraI/mint-back/internal/user-service/repository"
 )
 
 type UserService struct {

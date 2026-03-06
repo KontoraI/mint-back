@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/foruww/mint-back/pkg/constants"
-	"github.com/foruww/mint-back/pkg/jwtutil"
+	"github.com/KontoraI/mint-back/pkg/constants"
+	"github.com/KontoraI/mint-back/pkg/jwtutil"
 	"github.com/gin-gonic/gin"
 )
 

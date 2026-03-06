@@ -1,4 +1,4 @@
-module github.com/foruww/mint-back
+module github.com/KontoraI/mint-back
 
 go 1.25.3
 

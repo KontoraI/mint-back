@@ -33,7 +33,7 @@ type UserServiceClient interface {
 	GetFriendsIn(ctx context.Context, in *GetFriendsListRequest, opts ...grpc.CallOption) (*GetFriendsListResponse, error)
 	GetFriendsList(ctx context.Context, in *GetFriendsListRequest, opts ...grpc.CallOption) (*GetFriendsListResponse, error)
 	GetFriendsOut(ctx context.Context, in *GetFriendsListRequest, opts ...grpc.CallOption) (*GetFriendsListResponse, error)
-	UpdateAvatar(ctx context.Context, in *UpdateAvatarRequest, opts ...grpc.CallOption) (*UpdateAvaterResponse, error)
+	UpdateAvatar(ctx context.Context, in *UpdateAvatarRequest, opts ...grpc.CallOption) (*UpdateAvatarResponse, error)
 	DeleteAvatar(ctx context.Context, in *DeleteAvatarRequest, opts ...grpc.CallOption) (*DeleteAvatarResponse, error)
 }
 
@@ -75,9 +75,9 @@ func (c *userServiceClient) GetFriendsOut(ctx context.Context, in *GetFriendsLis
 	return out, nil
 }
 
-func (c *userServiceClient) UpdateAvatar(ctx context.Context, in *UpdateAvatarRequest, opts ...grpc.CallOption) (*UpdateAvaterResponse, error) {
+func (c *userServiceClient) UpdateAvatar(ctx context.Context, in *UpdateAvatarRequest, opts ...grpc.CallOption) (*UpdateAvatarResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UpdateAvaterResponse)
+	out := new(UpdateAvatarResponse)
 	err := c.cc.Invoke(ctx, UserService_UpdateAvatar_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -102,7 +102,7 @@ type UserServiceServer interface {
 	GetFriendsIn(context.Context, *GetFriendsListRequest) (*GetFriendsListResponse, error)
 	GetFriendsList(context.Context, *GetFriendsListRequest) (*GetFriendsListResponse, error)
 	GetFriendsOut(context.Context, *GetFriendsListRequest) (*GetFriendsListResponse, error)
-	UpdateAvatar(context.Context, *UpdateAvatarRequest) (*UpdateAvaterResponse, error)
+	UpdateAvatar(context.Context, *UpdateAvatarRequest) (*UpdateAvatarResponse, error)
 	DeleteAvatar(context.Context, *DeleteAvatarRequest) (*DeleteAvatarResponse, error)
 	mustEmbedUnimplementedUserServiceServer()
 }
@@ -123,7 +123,7 @@ func (UnimplementedUserServiceServer) GetFriendsList(context.Context, *GetFriend
 func (UnimplementedUserServiceServer) GetFriendsOut(context.Context, *GetFriendsListRequest) (*GetFriendsListResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetFriendsOut not implemented")
 }
-func (UnimplementedUserServiceServer) UpdateAvatar(context.Context, *UpdateAvatarRequest) (*UpdateAvaterResponse, error) {
+func (UnimplementedUserServiceServer) UpdateAvatar(context.Context, *UpdateAvatarRequest) (*UpdateAvatarResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateAvatar not implemented")
 }
 func (UnimplementedUserServiceServer) DeleteAvatar(context.Context, *DeleteAvatarRequest) (*DeleteAvatarResponse, error) {

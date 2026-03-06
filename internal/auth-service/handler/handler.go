@@ -2,8 +2,8 @@ package handler
 
 import (
 	"github.com/IBM/sarama"
-	"github.com/foruww/mint-back/internal/auth-service/service"
-	authpb "github.com/foruww/mint-back/pkg/proto/auth"
+	"github.com/KontoraI/mint-back/internal/auth-service/service"
+	authpb "github.com/KontoraI/mint-back/pkg/proto/auth"
 )
 
 type Handler struct {

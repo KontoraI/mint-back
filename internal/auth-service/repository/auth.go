@@ -7,7 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/foruww/mint-back/pkg/errdefs"
+	"github.com/KontoraI/mint-back/pkg/errdefs"
+	"github.com/KontoraI/mint-back/pkg/models"
 	"github.com/jmoiron/sqlx"
 )
 
@@ -50,7 +51,7 @@ func (r *AuthPostgres) GetUserSalt(ctx context.Context, username string) (string
 	return clientSalt, serverSalt, nil
 }
 
-func (r *AuthPostgres) GetUserID(ctx context.Context, username, passwordHash string) (int, error) {
+func (r *AuthPostgres) CheckUserCredentials(ctx context.Context, username, passwordHash string) (int, error) {
 	var id int
 	query := fmt.Sprintf("SELECT id FROM %s where username = $1 AND password_hash = $2", usersTable)
 	row := r.db.QueryRowContext(ctx, query, username, passwordHash)
@@ -60,6 +61,18 @@ func (r *AuthPostgres) GetUserID(ctx context.Context, username, passwordHash str
 	}
 
 	return id, nil
+}
+
+func (r *AuthPostgres) GetUserByID(ctx context.Context, id int) (models.User, error) {
+	var user models.User
+	query := fmt.Sprintf("SELECT username, avatar_path FROM %s where id = $1", usersTable)
+	err := r.db.QueryRowContext(ctx, query, id).Scan(&user)
+
+	if err != nil {
+		return models.User{}, errdefs.ErrWrongCredentials
+	}
+
+	return user, nil
 }
 
 func (r *AuthPostgres) GetUserKeys(ctx context.Context, username, passwordHash string) (string, string, error) {

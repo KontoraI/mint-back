@@ -1,34 +1,40 @@
 syntax = "proto3";
 
 package user;
+import "pkg/proto/common/common.proto";
 
 option go_package = "./user;userpb";
 
 service UserService {
-    rpc GetFriendsIn(GetFriendsListRequest) returns (GetFriendsListResponse);
-    rpc GetFriendsList(GetFriendsListRequest) returns (GetFriendsListResponse);
-    rpc GetFriendsOut(GetFriendsListRequest) returns (GetFriendsListResponse);
-    rpc UpdateAvatar(UpdateAvatarRequest) returns (UpdateAvaterResponse);
-    rpc DeleteAvatar(DeleteAvatarRequest) returns (DeleteAvatarResponse);
+  rpc GetFriendsIn(GetFriendsListRequest) returns (GetFriendsListResponse);
+  rpc GetFriendsList(GetFriendsListRequest) returns (GetFriendsListResponse);
+  rpc GetFriendsOut(GetFriendsListRequest) returns (GetFriendsListResponse);
+  rpc UpdateAvatar(UpdateAvatarRequest) returns (UpdateAvatarResponse);
+  rpc DeleteAvatar(DeleteAvatarRequest) returns (DeleteAvatarResponse);
 }
 
-message User {
-    int64 id = 1;
-    string username = 2;
-    string avatar_url = 3;
+message GetFriendsListRequest {
+  int64 user_id = 1;
 }
 
-message GetFriendsListRequest {}
 message GetFriendsListResponse {
-    repeated User friends = 1;
+  repeated common.User friends = 1;
 }
 
 message UpdateAvatarRequest{
-    string key = 1;
+  string key     = 1;
+  int64  user_id = 2;
 }
-message UpdateAvaterResponse {}
 
-message DeleteAvatarRequest{}
+message UpdateAvatarResponse {
+  int64 user_id = 1;
+}
+
+message DeleteAvatarRequest{
+  int64 user_id = 1;
+}
+
 message DeleteAvatarResponse{
-    string oldKey = 1;
+  string old_key = 1;
+  int64  user_id = 2;
 }

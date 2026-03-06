@@ -3,9 +3,9 @@ package service
 import (
 	"context"
 
-	"github.com/foruww/mint-back/internal/user-service/repository"
-	"github.com/foruww/mint-back/pkg/errdefs"
-	"github.com/foruww/mint-back/pkg/models"
+	"github.com/KontoraI/mint-back/internal/user-service/repository"
+	"github.com/KontoraI/mint-back/pkg/errdefs"
+	"github.com/KontoraI/mint-back/pkg/models"
 )
 
 type UserFriendsService struct {

@@ -39,6 +39,26 @@ services:
       timeout: 5s
       retries: 5
 
+  mint-db-chat:
+    image: postgres:17
+    container_name: mint-db-user
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: chat_service
+      POSTGRES_DB: chat_service
+    ports:
+      - "5434:5432"
+    volumes:
+      - db_user_data:/var/lib/postgresql/data
+    networks:
+      - mint-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chat_service"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   redis:
     image: redis:7-alpine
     container_name: redis
@@ -92,6 +112,20 @@ services:
         SERVICE_NAME: user-service
     expose:
       - "50052"
+    networks:
+      - mint-network
+    depends_on:
+      - kafka
+
+  chat-service:
+    container_name: chat-service
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE_NAME: chat-service
+    expose:
+      - "50053"
     networks:
       - mint-network
     depends_on:

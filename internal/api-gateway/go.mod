@@ -1,4 +1,4 @@
-module github.com/foruww/mint-back/internal/api-gateway
+module github.com/KontoraI/mint-back/internal/api-gateway
 
 go 1.25.3
 

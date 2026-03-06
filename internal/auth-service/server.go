@@ -4,8 +4,8 @@ import (
 	"log"
 	"net"
 
-	"github.com/foruww/mint-back/internal/auth-service/handler"
-	authpb "github.com/foruww/mint-back/pkg/proto/auth"
+	"github.com/KontoraI/mint-back/internal/auth-service/handler"
+	authpb "github.com/KontoraI/mint-back/pkg/proto/auth"
 	"google.golang.org/grpc"
 )
 

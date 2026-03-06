@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/IBM/sarama"
-	"github.com/foruww/mint-back/pkg/models"
+	"github.com/KontoraI/mint-back/pkg/models"
 )
 
 func GetSyncProducer(brokers []string) (sarama.SyncProducer, error) {

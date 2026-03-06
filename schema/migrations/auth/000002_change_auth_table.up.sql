@@ -1,6 +1,0 @@
-ALTER TABLE users (
-    ADD COLUMN encrypted_key TEXT NOT NULL DEFAULT '',
-    ADD COLUMN public_key TEXT NOT NULL DEFAULT '',
-    ADD COLUMN server_salt TEXT NOT NULL DEFAULT '',
-    ADD COLUMN client_salt TEXT NOT NULL DEFAULT ''
-);

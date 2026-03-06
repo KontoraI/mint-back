@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/foruww/mint-back/pkg/errdefs"
-	"github.com/foruww/mint-back/pkg/models"
+	"github.com/KontoraI/mint-back/pkg/errdefs"
+	"github.com/KontoraI/mint-back/pkg/models"
 	"github.com/jmoiron/sqlx"
 )
 

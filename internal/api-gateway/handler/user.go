@@ -6,17 +6,12 @@ import (
 	"strings"
 	"time"
 
+	_ "github.com/KontoraI/mint-back/docs"
+	"github.com/KontoraI/mint-back/pkg/constants"
+	userpb "github.com/KontoraI/mint-back/pkg/proto/user"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
-	_ "github.com/foruww/mint-back/docs"
-	"github.com/foruww/mint-back/pkg/constants"
-	userpb "github.com/foruww/mint-back/pkg/proto/user"
 	"github.com/gin-gonic/gin"
-)
-
-const (
-	bucket   = "6f3f025c-9e19d0dc-1aeb-4e36-85f6-ef9b037ef63b"
-	endpoint = "https://s3.timeweb.cloud"
 )
 
 // GetAvatarUploadURL godoc
@@ -38,7 +33,7 @@ func (h *Handler) getAvatarUploadURL(c *gin.Context) {
 
 	presignClient := s3.NewPresignClient(h.s3Client)
 	presignedRequest, err := presignClient.PresignPutObject(c.Request.Context(), &s3.PutObjectInput{
-		Bucket: aws.String(bucket),
+		Bucket: aws.String(constants.S3Bucket),
 		Key:    aws.String(objectKey),
 		ACL:    "public-read",
 	})
@@ -86,8 +81,9 @@ func (h *Handler) confirmAvatar(c *gin.Context) {
 		return
 	}
 
-	_, err := h.services.User.UpdateAvatar(getMD(c), &userpb.UpdateAvatarRequest{
-		Key: input.Key,
+	_, err := h.services.User.UpdateAvatar(c.Request.Context(), &userpb.UpdateAvatarRequest{
+		Key:    input.Key,
+		UserId: int64(userID),
 	})
 	if err != nil {
 		parseGRPCError(c, err)
@@ -95,7 +91,7 @@ func (h *Handler) confirmAvatar(c *gin.Context) {
 	}
 
 	c.JSON(200, ConfirmAvatarURLResponse{
-		AvatarURL: fmt.Sprintf("%s/%s/%s", endpoint, bucket, input.Key),
+		AvatarURL: fmt.Sprintf("%s/%s/%s", constants.S3Endpoint, constants.S3Bucket, input.Key),
 		Message:   "avatar updated",
 	})
 }
@@ -114,14 +110,18 @@ func (h *Handler) confirmAvatar(c *gin.Context) {
 //	@Router			/avatar [delete]
 func (h *Handler) deleteAvatar(c *gin.Context) {
 
-	resp, err := h.services.User.DeleteAvatar(getMD(c), &userpb.DeleteAvatarRequest{})
+	userID := c.MustGet(constants.UserCtx).(int)
+
+	resp, err := h.services.User.DeleteAvatar(c.Request.Context(), &userpb.DeleteAvatarRequest{
+		UserId: int64(userID),
+	})
 	if err != nil {
 		parseGRPCError(c, err)
 		return
 	}
 
 	_, err = h.s3Client.DeleteObject(c, &s3.DeleteObjectInput{
-		Bucket: aws.String(bucket),
+		Bucket: aws.String(constants.S3Bucket),
 		Key:    aws.String(resp.OldKey),
 	})
 

@@ -1,8 +1,8 @@
 package handler
 
 import (
+	"github.com/KontoraI/mint-back/internal/api-gateway/service"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
-	"github.com/foruww/mint-back/internal/api-gateway/service"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 	swaggerFiles "github.com/swaggo/files"
@@ -45,6 +45,18 @@ func (h *Handler) InitRoutes() *gin.Engine {
 			avatar.GET("/upload-url", h.getAvatarUploadURL)
 			avatar.POST("/confirm", h.confirmAvatar)
 			avatar.DELETE("", h.deleteAvatar)
+		}
+	}
+
+	chat := router.Group("/chat", h.userIdentity)
+	{
+		chat.POST("/create", h.createChat)
+		chat.POST("/:chat_id/message", h.sendMessage)
+		chat.POST("/:chat_id/join") // User Join Chat by link
+		chat.GET("/")               // Get Users Chats
+		chatAvatar := chat.Group("/:chat_id/avatar")
+		{
+			chatAvatar.GET("/upload-url") // Set/Update chats avatar
 		}
 	}
 

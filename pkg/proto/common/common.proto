@@ -1,0 +1,9 @@
+syntax = "proto3";
+package common;
+option go_package = "github.com/KontoraI/mint-back/pkg/proto/common;commonpb";
+
+message User {
+  int64  id          = 1;
+  string username    = 2;
+  string avatar_path = 3;
+}

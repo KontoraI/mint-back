@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/IBM/sarama"
-	"github.com/foruww/mint-back/pkg/models"
+	"github.com/KontoraI/mint-back/pkg/models"
 	"github.com/redis/go-redis/v9"
 	socketio "github.com/zishang520/socket.io/servers/socket/v3"
 )

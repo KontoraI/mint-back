@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"github.com/IBM/sarama"
-	"github.com/foruww/mint-back/internal/user-service/handler"
-	"github.com/foruww/mint-back/pkg/models"
+	"github.com/KontoraI/mint-back/internal/user-service/handler"
+	"github.com/KontoraI/mint-back/pkg/models"
 )
 
 func StartConsumer(consumer sarama.Consumer, h *handler.Handler, topic string, partition int32) {

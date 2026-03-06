@@ -4,6 +4,7 @@ use (
 	./
 	./internal/api-gateway
 	./internal/auth-service
+	./internal/chat-service
 	./internal/socket-service
 	./internal/user-service
 	./pkg/
