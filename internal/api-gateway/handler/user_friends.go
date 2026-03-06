@@ -1,13 +1,11 @@
 package handler
 
 import (
-	"context"
-	"fmt"
-
 	"github.com/foruww/mint-back/pkg/constants"
+	"github.com/foruww/mint-back/pkg/models"
+	commonpb "github.com/foruww/mint-back/pkg/proto/common"
 	userpb "github.com/foruww/mint-back/pkg/proto/user"
 	"github.com/gin-gonic/gin"
-	"google.golang.org/grpc/metadata"
 )
 
 // GetFriendsOutList godoc
@@ -23,14 +21,17 @@ import (
 //	@Router			/friend/out-list [get]
 func (h *Handler) getFriendsOutList(c *gin.Context) {
 
-	friends, err := h.services.User.GetFriendsOut(getMD(c), &userpb.GetFriendsListRequest{})
+	userID := c.MustGet(constants.UserCtx).(int)
+	resp, err := h.services.User.GetFriendsOut(c.Request.Context(), &userpb.GetFriendsListRequest{
+		UserId: int64(userID),
+	})
 	if err != nil {
 		parseGRPCError(c, err)
 		return
 	}
 
 	c.JSON(200, FriendsResponse{
-		Friends: getFriendsWithURL(friends.Friends),
+		Friends: getFriendsWithURL(resp.Friends),
 	})
 }
 
@@ -46,7 +47,10 @@ func (h *Handler) getFriendsOutList(c *gin.Context) {
 //	@Security		ApiKeyAuth
 //	@Router			/friend/in-list [get]
 func (h *Handler) getFriendsInList(c *gin.Context) {
-	friends, err := h.services.User.GetFriendsIn(getMD(c), &userpb.GetFriendsListRequest{})
+	userID := c.MustGet(constants.UserCtx).(int)
+	resp, err := h.services.User.GetFriendsIn(c.Request.Context(), &userpb.GetFriendsListRequest{
+		UserId: int64(userID),
+	})
 
 	if err != nil {
 		parseGRPCError(c, err)
@@ -54,7 +58,7 @@ func (h *Handler) getFriendsInList(c *gin.Context) {
 	}
 
 	c.JSON(200, FriendsResponse{
-		Friends: getFriendsWithURL(friends.Friends),
+		Friends: getFriendsWithURL(resp.Friends),
 	})
 }
 
@@ -71,7 +75,11 @@ func (h *Handler) getFriendsInList(c *gin.Context) {
 //	@Router			/friend/list [get]
 func (h *Handler) getFriendsList(c *gin.Context) {
 
-	friends, err := h.services.User.GetFriendsList(getMD(c), &userpb.GetFriendsListRequest{})
+	userID := c.MustGet(constants.UserCtx).(int)
+
+	resp, err := h.services.User.GetFriendsList(c.Request.Context(), &userpb.GetFriendsListRequest{
+		UserId: int64(userID),
+	})
 
 	if err != nil {
 		parseGRPCError(c, err)
@@ -79,24 +87,18 @@ func (h *Handler) getFriendsList(c *gin.Context) {
 	}
 
 	c.JSON(200, FriendsResponse{
-		Friends: getFriendsWithURL(friends.Friends),
+		Friends: getFriendsWithURL(resp.Friends),
 	})
 }
 
-func getMD(c *gin.Context) context.Context {
-	id := c.MustGet(constants.UserCtx).(int)
+func getFriendsWithURL(protoFriends []*commonpb.User) []models.User {
 
-	md := metadata.Pairs("user-id", fmt.Sprintf("%d", id))
+	respFriends := make([]models.User, len(protoFriends))
 
-	return metadata.NewOutgoingContext(c.Request.Context(), md)
-}
-
-func getFriendsWithURL(friends []*userpb.User) []*userpb.User {
-	for i := range friends {
-		if friends[i].AvatarUrl != "" {
-			friends[i].AvatarUrl = fmt.Sprintf("https://%s/%s/%s", endpoint, bucket, friends[i].AvatarUrl)
-		}
+	for i, friend := range protoFriends {
+		respFriends[i] = *models.MapProtoToUser(friend)
 	}
 
-	return friends
+	return respFriends
+
 }

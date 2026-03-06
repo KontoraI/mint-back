@@ -7,6 +7,7 @@
 package authpb
 
 import (
+	common "github.com/foruww/mint-back/pkg/proto/common"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -21,73 +22,21 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type User struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *User) Reset() {
-	*x = User{}
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *User) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*User) ProtoMessage() {}
-
-func (x *User) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use User.ProtoReflect.Descriptor instead.
-func (*User) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *User) GetId() int64 {
-	if x != nil {
-		return x.Id
-	}
-	return 0
-}
-
-func (x *User) GetUsername() string {
-	if x != nil {
-		return x.Username
-	}
-	return ""
-}
-
 type SignUpRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Username      string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
-	PasswordHash  string                 `protobuf:"bytes,2,opt,name=passwordHash,proto3" json:"passwordHash,omitempty"`
-	ClientSalt    string                 `protobuf:"bytes,4,opt,name=clientSalt,proto3" json:"clientSalt,omitempty"`
-	ServerSalt    string                 `protobuf:"bytes,5,opt,name=serverSalt,proto3" json:"serverSalt,omitempty"`
-	EncryptedKey  string                 `protobuf:"bytes,6,opt,name=encryptedKey,proto3" json:"encryptedKey,omitempty"`
-	PublicKey     string                 `protobuf:"bytes,7,opt,name=publicKey,proto3" json:"publicKey,omitempty"`
+	PasswordHash  string                 `protobuf:"bytes,2,opt,name=password_hash,json=passwordHash,proto3" json:"password_hash,omitempty"`
+	ClientSalt    string                 `protobuf:"bytes,4,opt,name=client_salt,json=clientSalt,proto3" json:"client_salt,omitempty"`
+	ServerSalt    string                 `protobuf:"bytes,5,opt,name=server_salt,json=serverSalt,proto3" json:"server_salt,omitempty"`
+	EncryptedKey  string                 `protobuf:"bytes,6,opt,name=encrypted_key,json=encryptedKey,proto3" json:"encrypted_key,omitempty"`
+	PublicKey     string                 `protobuf:"bytes,7,opt,name=public_key,json=publicKey,proto3" json:"public_key,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SignUpRequest) Reset() {
 	*x = SignUpRequest{}
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[1]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -99,7 +48,7 @@ func (x *SignUpRequest) String() string {
 func (*SignUpRequest) ProtoMessage() {}
 
 func (x *SignUpRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[1]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -112,7 +61,7 @@ func (x *SignUpRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignUpRequest.ProtoReflect.Descriptor instead.
 func (*SignUpRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{1}
+	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *SignUpRequest) GetUsername() string {
@@ -166,7 +115,7 @@ type GetUserSaltRequest struct {
 
 func (x *GetUserSaltRequest) Reset() {
 	*x = GetUserSaltRequest{}
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[2]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -178,7 +127,7 @@ func (x *GetUserSaltRequest) String() string {
 func (*GetUserSaltRequest) ProtoMessage() {}
 
 func (x *GetUserSaltRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[2]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -191,7 +140,7 @@ func (x *GetUserSaltRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserSaltRequest.ProtoReflect.Descriptor instead.
 func (*GetUserSaltRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{2}
+	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *GetUserSaltRequest) GetUsername() string {
@@ -203,15 +152,15 @@ func (x *GetUserSaltRequest) GetUsername() string {
 
 type GetUserSaltResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	ServerSalt    string                 `protobuf:"bytes,1,opt,name=serverSalt,proto3" json:"serverSalt,omitempty"`
-	ClientSalt    string                 `protobuf:"bytes,2,opt,name=clientSalt,proto3" json:"clientSalt,omitempty"`
+	ServerSalt    string                 `protobuf:"bytes,1,opt,name=server_salt,json=serverSalt,proto3" json:"server_salt,omitempty"`
+	ClientSalt    string                 `protobuf:"bytes,2,opt,name=client_salt,json=clientSalt,proto3" json:"client_salt,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetUserSaltResponse) Reset() {
 	*x = GetUserSaltResponse{}
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[3]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -223,7 +172,7 @@ func (x *GetUserSaltResponse) String() string {
 func (*GetUserSaltResponse) ProtoMessage() {}
 
 func (x *GetUserSaltResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[3]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -236,7 +185,7 @@ func (x *GetUserSaltResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserSaltResponse.ProtoReflect.Descriptor instead.
 func (*GetUserSaltResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{3}
+	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *GetUserSaltResponse) GetServerSalt() string {
@@ -261,7 +210,7 @@ type SignUpResponse struct {
 
 func (x *SignUpResponse) Reset() {
 	*x = SignUpResponse{}
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[4]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -273,7 +222,7 @@ func (x *SignUpResponse) String() string {
 func (*SignUpResponse) ProtoMessage() {}
 
 func (x *SignUpResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[4]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -286,21 +235,21 @@ func (x *SignUpResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignUpResponse.ProtoReflect.Descriptor instead.
 func (*SignUpResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{4}
+	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{3}
 }
 
 type SignInRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Username      string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
-	PasswordHash  string                 `protobuf:"bytes,2,opt,name=passwordHash,proto3" json:"passwordHash,omitempty"`
-	DeviceID      string                 `protobuf:"bytes,3,opt,name=deviceID,proto3" json:"deviceID,omitempty"`
+	PasswordHash  string                 `protobuf:"bytes,2,opt,name=password_hash,json=passwordHash,proto3" json:"password_hash,omitempty"`
+	DeviceId      string                 `protobuf:"bytes,3,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SignInRequest) Reset() {
 	*x = SignInRequest{}
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[5]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -312,7 +261,7 @@ func (x *SignInRequest) String() string {
 func (*SignInRequest) ProtoMessage() {}
 
 func (x *SignInRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[5]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -325,7 +274,7 @@ func (x *SignInRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignInRequest.ProtoReflect.Descriptor instead.
 func (*SignInRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{5}
+	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *SignInRequest) GetUsername() string {
@@ -342,9 +291,9 @@ func (x *SignInRequest) GetPasswordHash() string {
 	return ""
 }
 
-func (x *SignInRequest) GetDeviceID() string {
+func (x *SignInRequest) GetDeviceId() string {
 	if x != nil {
-		return x.DeviceID
+		return x.DeviceId
 	}
 	return ""
 }
@@ -353,17 +302,17 @@ type SignInResponse struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	AccessToken      string                 `protobuf:"bytes,1,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
 	RefreshToken     string                 `protobuf:"bytes,2,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"`
-	ExpiresAtRefresh int64                  `protobuf:"varint,3,opt,name=expiresAtRefresh,proto3" json:"expiresAtRefresh,omitempty"`
-	User             *User                  `protobuf:"bytes,4,opt,name=user,proto3" json:"user,omitempty"`
-	EncryptedKey     string                 `protobuf:"bytes,5,opt,name=encryptedKey,proto3" json:"encryptedKey,omitempty"`
-	PublicKey        string                 `protobuf:"bytes,6,opt,name=publicKey,proto3" json:"publicKey,omitempty"`
+	ExpiresAtRefresh int64                  `protobuf:"varint,3,opt,name=expires_at_refresh,json=expiresAtRefresh,proto3" json:"expires_at_refresh,omitempty"`
+	User             *common.User           `protobuf:"bytes,4,opt,name=user,proto3" json:"user,omitempty"`
+	EncryptedKey     string                 `protobuf:"bytes,5,opt,name=encrypted_key,json=encryptedKey,proto3" json:"encrypted_key,omitempty"`
+	PublicKey        string                 `protobuf:"bytes,6,opt,name=public_key,json=publicKey,proto3" json:"public_key,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
 
 func (x *SignInResponse) Reset() {
 	*x = SignInResponse{}
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[6]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -375,7 +324,7 @@ func (x *SignInResponse) String() string {
 func (*SignInResponse) ProtoMessage() {}
 
 func (x *SignInResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[6]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -388,7 +337,7 @@ func (x *SignInResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignInResponse.ProtoReflect.Descriptor instead.
 func (*SignInResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{6}
+	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *SignInResponse) GetAccessToken() string {
@@ -412,7 +361,7 @@ func (x *SignInResponse) GetExpiresAtRefresh() int64 {
 	return 0
 }
 
-func (x *SignInResponse) GetUser() *User {
+func (x *SignInResponse) GetUser() *common.User {
 	if x != nil {
 		return x.User
 	}
@@ -436,14 +385,14 @@ func (x *SignInResponse) GetPublicKey() string {
 type RefreshTokenRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	RefreshToken  string                 `protobuf:"bytes,1,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"`
-	DeviceID      string                 `protobuf:"bytes,2,opt,name=deviceID,proto3" json:"deviceID,omitempty"`
+	DeviceId      string                 `protobuf:"bytes,2,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *RefreshTokenRequest) Reset() {
 	*x = RefreshTokenRequest{}
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[7]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -455,7 +404,7 @@ func (x *RefreshTokenRequest) String() string {
 func (*RefreshTokenRequest) ProtoMessage() {}
 
 func (x *RefreshTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[7]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -468,7 +417,7 @@ func (x *RefreshTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshTokenRequest.ProtoReflect.Descriptor instead.
 func (*RefreshTokenRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{7}
+	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *RefreshTokenRequest) GetRefreshToken() string {
@@ -478,9 +427,9 @@ func (x *RefreshTokenRequest) GetRefreshToken() string {
 	return ""
 }
 
-func (x *RefreshTokenRequest) GetDeviceID() string {
+func (x *RefreshTokenRequest) GetDeviceId() string {
 	if x != nil {
-		return x.DeviceID
+		return x.DeviceId
 	}
 	return ""
 }
@@ -489,14 +438,14 @@ type RefreshTokenResponse struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	AccessToken      string                 `protobuf:"bytes,1,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
 	RefreshToken     string                 `protobuf:"bytes,2,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"`
-	ExpiresAtRefresh int64                  `protobuf:"varint,4,opt,name=expiresAtRefresh,proto3" json:"expiresAtRefresh,omitempty"`
+	ExpiresAtRefresh int64                  `protobuf:"varint,4,opt,name=expires_at_refresh,json=expiresAtRefresh,proto3" json:"expires_at_refresh,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
 
 func (x *RefreshTokenResponse) Reset() {
 	*x = RefreshTokenResponse{}
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[8]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -508,7 +457,7 @@ func (x *RefreshTokenResponse) String() string {
 func (*RefreshTokenResponse) ProtoMessage() {}
 
 func (x *RefreshTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_proto_auth_auth_proto_msgTypes[8]
+	mi := &file_pkg_proto_auth_auth_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -521,7 +470,7 @@ func (x *RefreshTokenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshTokenResponse.ProtoReflect.Descriptor instead.
 func (*RefreshTokenResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{8}
+	return file_pkg_proto_auth_auth_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *RefreshTokenResponse) GetAccessToken() string {
@@ -549,50 +498,44 @@ var File_pkg_proto_auth_auth_proto protoreflect.FileDescriptor
 
 const file_pkg_proto_auth_auth_proto_rawDesc = "" +
 	"\n" +
-	"\x19pkg/proto/auth/auth.proto\x12\x04auth\"2\n" +
-	"\x04User\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1a\n" +
-	"\busername\x18\x02 \x01(\tR\busername\"\xd1\x01\n" +
+	"\x19pkg/proto/auth/auth.proto\x12\x04auth\x1a\x1dpkg/proto/common/common.proto\"\xd6\x01\n" +
 	"\rSignUpRequest\x12\x1a\n" +
-	"\busername\x18\x01 \x01(\tR\busername\x12\"\n" +
-	"\fpasswordHash\x18\x02 \x01(\tR\fpasswordHash\x12\x1e\n" +
+	"\busername\x18\x01 \x01(\tR\busername\x12#\n" +
+	"\rpassword_hash\x18\x02 \x01(\tR\fpasswordHash\x12\x1f\n" +
+	"\vclient_salt\x18\x04 \x01(\tR\n" +
+	"clientSalt\x12\x1f\n" +
+	"\vserver_salt\x18\x05 \x01(\tR\n" +
+	"serverSalt\x12#\n" +
+	"\rencrypted_key\x18\x06 \x01(\tR\fencryptedKey\x12\x1d\n" +
 	"\n" +
-	"clientSalt\x18\x04 \x01(\tR\n" +
-	"clientSalt\x12\x1e\n" +
-	"\n" +
-	"serverSalt\x18\x05 \x01(\tR\n" +
-	"serverSalt\x12\"\n" +
-	"\fencryptedKey\x18\x06 \x01(\tR\fencryptedKey\x12\x1c\n" +
-	"\tpublicKey\x18\a \x01(\tR\tpublicKey\"0\n" +
+	"public_key\x18\a \x01(\tR\tpublicKey\"0\n" +
 	"\x12GetUserSaltRequest\x12\x1a\n" +
-	"\busername\x18\x01 \x01(\tR\busername\"U\n" +
-	"\x13GetUserSaltResponse\x12\x1e\n" +
-	"\n" +
-	"serverSalt\x18\x01 \x01(\tR\n" +
-	"serverSalt\x12\x1e\n" +
-	"\n" +
-	"clientSalt\x18\x02 \x01(\tR\n" +
+	"\busername\x18\x01 \x01(\tR\busername\"W\n" +
+	"\x13GetUserSaltResponse\x12\x1f\n" +
+	"\vserver_salt\x18\x01 \x01(\tR\n" +
+	"serverSalt\x12\x1f\n" +
+	"\vclient_salt\x18\x02 \x01(\tR\n" +
 	"clientSalt\"\x10\n" +
-	"\x0eSignUpResponse\"k\n" +
+	"\x0eSignUpResponse\"m\n" +
 	"\rSignInRequest\x12\x1a\n" +
-	"\busername\x18\x01 \x01(\tR\busername\x12\"\n" +
-	"\fpasswordHash\x18\x02 \x01(\tR\fpasswordHash\x12\x1a\n" +
-	"\bdeviceID\x18\x03 \x01(\tR\bdeviceID\"\xe6\x01\n" +
+	"\busername\x18\x01 \x01(\tR\busername\x12#\n" +
+	"\rpassword_hash\x18\x02 \x01(\tR\fpasswordHash\x12\x1b\n" +
+	"\tdevice_id\x18\x03 \x01(\tR\bdeviceId\"\xec\x01\n" +
 	"\x0eSignInResponse\x12!\n" +
 	"\faccess_token\x18\x01 \x01(\tR\vaccessToken\x12#\n" +
-	"\rrefresh_token\x18\x02 \x01(\tR\frefreshToken\x12*\n" +
-	"\x10expiresAtRefresh\x18\x03 \x01(\x03R\x10expiresAtRefresh\x12\x1e\n" +
-	"\x04user\x18\x04 \x01(\v2\n" +
-	".auth.UserR\x04user\x12\"\n" +
-	"\fencryptedKey\x18\x05 \x01(\tR\fencryptedKey\x12\x1c\n" +
-	"\tpublicKey\x18\x06 \x01(\tR\tpublicKey\"V\n" +
+	"\rrefresh_token\x18\x02 \x01(\tR\frefreshToken\x12,\n" +
+	"\x12expires_at_refresh\x18\x03 \x01(\x03R\x10expiresAtRefresh\x12 \n" +
+	"\x04user\x18\x04 \x01(\v2\f.common.UserR\x04user\x12#\n" +
+	"\rencrypted_key\x18\x05 \x01(\tR\fencryptedKey\x12\x1d\n" +
+	"\n" +
+	"public_key\x18\x06 \x01(\tR\tpublicKey\"W\n" +
 	"\x13RefreshTokenRequest\x12#\n" +
-	"\rrefresh_token\x18\x01 \x01(\tR\frefreshToken\x12\x1a\n" +
-	"\bdeviceID\x18\x02 \x01(\tR\bdeviceID\"\x8a\x01\n" +
+	"\rrefresh_token\x18\x01 \x01(\tR\frefreshToken\x12\x1b\n" +
+	"\tdevice_id\x18\x02 \x01(\tR\bdeviceId\"\x8c\x01\n" +
 	"\x14RefreshTokenResponse\x12!\n" +
 	"\faccess_token\x18\x01 \x01(\tR\vaccessToken\x12#\n" +
-	"\rrefresh_token\x18\x02 \x01(\tR\frefreshToken\x12*\n" +
-	"\x10expiresAtRefresh\x18\x04 \x01(\x03R\x10expiresAtRefresh2\x82\x02\n" +
+	"\rrefresh_token\x18\x02 \x01(\tR\frefreshToken\x12,\n" +
+	"\x12expires_at_refresh\x18\x04 \x01(\x03R\x10expiresAtRefresh2\x82\x02\n" +
 	"\vAuthService\x123\n" +
 	"\x06SignUp\x12\x13.auth.SignUpRequest\x1a\x14.auth.SignUpResponse\x123\n" +
 	"\x06SignIn\x12\x13.auth.SignInRequest\x1a\x14.auth.SignInResponse\x12B\n" +
@@ -611,28 +554,28 @@ func file_pkg_proto_auth_auth_proto_rawDescGZIP() []byte {
 	return file_pkg_proto_auth_auth_proto_rawDescData
 }
 
-var file_pkg_proto_auth_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_pkg_proto_auth_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_pkg_proto_auth_auth_proto_goTypes = []any{
-	(*User)(nil),                 // 0: auth.User
-	(*SignUpRequest)(nil),        // 1: auth.SignUpRequest
-	(*GetUserSaltRequest)(nil),   // 2: auth.GetUserSaltRequest
-	(*GetUserSaltResponse)(nil),  // 3: auth.GetUserSaltResponse
-	(*SignUpResponse)(nil),       // 4: auth.SignUpResponse
-	(*SignInRequest)(nil),        // 5: auth.SignInRequest
-	(*SignInResponse)(nil),       // 6: auth.SignInResponse
-	(*RefreshTokenRequest)(nil),  // 7: auth.RefreshTokenRequest
-	(*RefreshTokenResponse)(nil), // 8: auth.RefreshTokenResponse
+	(*SignUpRequest)(nil),        // 0: auth.SignUpRequest
+	(*GetUserSaltRequest)(nil),   // 1: auth.GetUserSaltRequest
+	(*GetUserSaltResponse)(nil),  // 2: auth.GetUserSaltResponse
+	(*SignUpResponse)(nil),       // 3: auth.SignUpResponse
+	(*SignInRequest)(nil),        // 4: auth.SignInRequest
+	(*SignInResponse)(nil),       // 5: auth.SignInResponse
+	(*RefreshTokenRequest)(nil),  // 6: auth.RefreshTokenRequest
+	(*RefreshTokenResponse)(nil), // 7: auth.RefreshTokenResponse
+	(*common.User)(nil),          // 8: common.User
 }
 var file_pkg_proto_auth_auth_proto_depIdxs = []int32{
-	0, // 0: auth.SignInResponse.user:type_name -> auth.User
-	1, // 1: auth.AuthService.SignUp:input_type -> auth.SignUpRequest
-	5, // 2: auth.AuthService.SignIn:input_type -> auth.SignInRequest
-	2, // 3: auth.AuthService.GetUserSalt:input_type -> auth.GetUserSaltRequest
-	7, // 4: auth.AuthService.RefreshToken:input_type -> auth.RefreshTokenRequest
-	4, // 5: auth.AuthService.SignUp:output_type -> auth.SignUpResponse
-	6, // 6: auth.AuthService.SignIn:output_type -> auth.SignInResponse
-	3, // 7: auth.AuthService.GetUserSalt:output_type -> auth.GetUserSaltResponse
-	8, // 8: auth.AuthService.RefreshToken:output_type -> auth.RefreshTokenResponse
+	8, // 0: auth.SignInResponse.user:type_name -> common.User
+	0, // 1: auth.AuthService.SignUp:input_type -> auth.SignUpRequest
+	4, // 2: auth.AuthService.SignIn:input_type -> auth.SignInRequest
+	1, // 3: auth.AuthService.GetUserSalt:input_type -> auth.GetUserSaltRequest
+	6, // 4: auth.AuthService.RefreshToken:input_type -> auth.RefreshTokenRequest
+	3, // 5: auth.AuthService.SignUp:output_type -> auth.SignUpResponse
+	5, // 6: auth.AuthService.SignIn:output_type -> auth.SignInResponse
+	2, // 7: auth.AuthService.GetUserSalt:output_type -> auth.GetUserSaltResponse
+	7, // 8: auth.AuthService.RefreshToken:output_type -> auth.RefreshTokenResponse
 	5, // [5:9] is the sub-list for method output_type
 	1, // [1:5] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
@@ -651,7 +594,7 @@ func file_pkg_proto_auth_auth_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pkg_proto_auth_auth_proto_rawDesc), len(file_pkg_proto_auth_auth_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   9,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

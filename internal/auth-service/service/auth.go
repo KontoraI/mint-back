@@ -47,26 +47,29 @@ func (s *AuthService) GetUserSalt(ctx context.Context, username string) (string,
 
 func (s *AuthService) SignIn(ctx context.Context, username, passwordHash, deviceID string) (string, string, int64, models.User, error) {
 
-	userID, err := s.repo.GetUserID(ctx, username, passwordHash)
-
+	userID, err := s.repo.CheckUserCredentials(ctx, username, passwordHash)
 	if err != nil {
 		return "", "", 0, models.User{}, err
 	}
 
 	aToken, rToken, expiresAtRefresh, err := s.generateTokens(ctx, username, userID, deviceID)
-
 	if err != nil {
 		return "", "", 0, models.User{}, err
 	}
 
 	encryptedKey, publicKey, err := s.repo.GetUserKeys(ctx, username, passwordHash)
-
-	user := models.User{
-		ID:           userID,
-		Username:     username,
-		EncryptedKey: encryptedKey,
-		PublicKey:    publicKey,
+	if err != nil {
+		return "", "", 0, models.User{}, err
 	}
+
+	user, err := s.repo.GetUserByID(ctx, userID)
+	if err != nil {
+		return "", "", 0, models.User{}, err
+	}
+	
+	user.ID = userID
+	user.EncryptedKey = encryptedKey
+	user.PublicKey = publicKey
 
 	return aToken, rToken, expiresAtRefresh, user, nil
 }

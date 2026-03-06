@@ -48,6 +48,18 @@ func (h *Handler) InitRoutes() *gin.Engine {
 		}
 	}
 
+	chat := router.Group("/chat", h.userIdentity)
+	{
+		chat.POST("/create", h.createChat)
+		chat.POST("/:chat_id/message", h.sendMessage)
+		chat.POST("/:chat_id/join") // User Join Chat by link
+		chat.GET("/")               // Get Users Chats
+		chatAvatar := chat.Group("/:chat_id/avatar")
+		{
+			chatAvatar.GET("/upload-url") // Set/Update chats avatar
+		}
+	}
+
 	router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 
 	return router

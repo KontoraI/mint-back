@@ -1,8 +1,7 @@
 package handler
 
 import (
-	authpb "github.com/foruww/mint-back/pkg/proto/auth"
-	userpb "github.com/foruww/mint-back/pkg/proto/user"
+	"github.com/foruww/mint-back/pkg/models"
 )
 
 // ## INPUTS ## \\
@@ -29,6 +28,15 @@ type ConfirmAvatarURLInput struct {
 	Key string `json:"key" binding:"required" example:"avatars/0_1767650528.jpg"`
 }
 
+type CreateChatRequest struct {
+	Title string `json:"title" binding:"required"`
+}
+
+type SendMessageRequest struct {
+	Title  string `json:"title" binding:"required"`
+	ChatID int64  `json:"chat_id" binding:"required"`
+}
+
 // ## RESPONSES ## \\
 
 type ErrorResponse struct {
@@ -36,10 +44,10 @@ type ErrorResponse struct {
 }
 
 type AuthResponse struct {
-	AccessToken  string       `json:"access_token"`
-	EncryptedKey string       `json:"encrypted_key"`
-	PublicKey    string       `json:"public_key"`
-	User         *authpb.User `json:"user"`
+	AccessToken  string      `json:"access_token"`
+	EncryptedKey string      `json:"encrypted_key"`
+	PublicKey    string      `json:"public_key"`
+	User         models.User `json:"user"`
 }
 
 type RefreshResponse struct {
@@ -61,10 +69,18 @@ type GetAvatarUploadURLResponse struct {
 }
 
 type FriendsResponse struct {
-	Friends []*userpb.User `json:"friends"`
+	Friends []models.User `json:"friends"`
 }
 
 type GetUserSaltResponse struct {
 	ServerSalt string `json:"server_salt"`
 	ClientSalt string `json:"client_salt"`
+}
+
+type CreateChatReponse struct {
+	Chat models.Chat `json:"chat"`
+}
+
+type SendMessageRsponse struct {
+	Message models.Message `json:"message"`
 }

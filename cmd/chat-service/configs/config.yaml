@@ -1,0 +1,12 @@
+port: "50053"
+
+db:
+  host: "mint-db-chat"
+  port: "5432"
+  username: "chat_service"
+  dbname:   "chat_service"
+  sslmode: "disable"
+
+redis:
+  addr: "redis:6379"
+  db: 0

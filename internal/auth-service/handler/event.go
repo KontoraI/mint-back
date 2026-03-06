@@ -1,25 +1,47 @@
 package handler
 
 import (
-	"fmt"
+	"context"
 	"log"
 
 	"github.com/foruww/mint-back/pkg/kafka"
 	"github.com/foruww/mint-back/pkg/models"
 )
 
-func (h *Handler) publishEvent(service string, eventName string, arg interface{}) error {
+func (h *Handler) HandleEvent(ctx context.Context, ev *models.SocketEvent) {
+	log.Printf("Event ev.Event=%v ev.Data=%v ev.Service=%v", ev.Event, ev.Data, ev.Service)
+	switch ev.Event {
+	case kafka.AvatarUpdated:
+		dataMap, ok := ev.Data.(map[string]interface{})
+		if !ok {
+			log.Printf("wrong type: expected map, got %T", ev.Data)
+			return
+		}
 
-	err := kafka.PublishEvent(h.producer, models.SocketEvent{
-		Service: service,
-		Event:   fmt.Sprintf("%s:%s", service, eventName),
-		Data:    arg,
-	})
+		var userID int
+		if val, ok := dataMap["user_id"]; ok {
+			switch v := val.(type) {
+			case float64:
+				userID = int(v)
+			case int:
+				userID = v
+			}
+		}
 
-	if err != nil {
-		log.Printf("failed to publish event: %s", err)
-		return err
+		avatarURL, _ := dataMap["avatar_url"].(string)
+
+		if userID == 0 {
+			log.Printf("missing user_id in avatar update event")
+			return
+		}
+		err := h.services.User.UpdateAvatar(ctx, userID, avatarURL)
+		if err != nil {
+			log.Printf("Failed to update user avatar in auth-service: %v", err)
+			return
+		}
+		log.Printf("User %d avatar updated successfully in auth-service", userID)
+
+	default:
+		log.Println("Unhandled event:", ev.Event)
 	}
-
-	return nil
 }

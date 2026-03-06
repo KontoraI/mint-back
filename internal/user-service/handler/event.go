@@ -15,74 +15,65 @@ import (
 	"github.com/foruww/mint-back/pkg/models"
 )
 
-const (
-	requestFriend = "request-friend"
-	acceptFriend  = "accept-friend"
-	rejectAccept  = "reject-accept"
-	rejectRequest = "reject-request"
-	removeFriend  = "remove-friend"
-	registerUser  = "register-user"
-)
-
 func (h *Handler) HandleEvent(ctx context.Context, ev *models.SocketEvent) {
 	log.Printf("Event ev.Event=%v ev.Data=%v ev.Service=%v", ev.Event, ev.Data, ev.Service)
 	switch ev.Event {
-	case requestFriend:
+	case kafka.RequestFriend:
 		toUserID, err := h.services.UserFriendRequests.RequestFriend(ctx, ev.Data, ev.UserID)
 		if err != nil {
 			log.Printf("Error processing friend request: %v", err)
 			h.sendErrorToUser(ev, err.Error())
 			return
 		}
-		if err := h.publishEvent(ctx, requestFriend, ev, toUserID); err != nil {
+		if err := h.publishEvent(ctx, "request-friend", ev, toUserID); err != nil {
 			log.Printf("failed to publish event: %s", err)
 			return
 		}
-	case acceptFriend:
+	case kafka.AcceptFriend:
 		toUserID, err := h.services.UserFriendRequests.AcceptFriend(ctx, ev.Data, ev.UserID)
 		if err != nil {
 			log.Printf("failed to send message: %s", err)
 			h.sendErrorToUser(ev, err.Error())
 			return
 		}
-		if err := h.publishEvent(ctx, acceptFriend, ev, toUserID); err != nil {
+		if err := h.publishEvent(ctx, "accept-friend", ev, toUserID); err != nil {
 			log.Printf("failed to publish event: %s", err)
 			return
 		}
-	case rejectAccept:
+	case kafka.RejectAccept:
 		toUserID, err := h.services.UserFriendRequests.RejectAccept(ctx, ev.Data, ev.UserID)
 		if err != nil {
 			log.Printf("failed to send message: %s", err)
 			h.sendErrorToUser(ev, err.Error())
 			return
 		}
-		if err := h.publishEvent(ctx, rejectAccept, ev, toUserID); err != nil {
+		if err := h.publishEvent(ctx, "reject-accept", ev, toUserID); err != nil {
 			log.Printf("failed to publish event: %s", err)
 			return
 		}
-	case rejectRequest:
+	case kafka.RejectRequest:
 		toUserID, err := h.services.UserFriendRequests.RejectRequest(ctx, ev.Data, ev.UserID)
 		if err != nil {
 			log.Printf("failed to send message: %s", err)
 			h.sendErrorToUser(ev, err.Error())
 			return
 		}
-		if err := h.publishEvent(ctx, rejectRequest, ev, toUserID); err != nil {
+		if err := h.publishEvent(ctx, "reject-request", ev, toUserID); err != nil {
 			log.Printf("failed to publish event: %s", err)
 			return
 		}
-	case removeFriend:
+	case kafka.RemoveFriend:
 		toUserID, err := h.services.UserFriendRequests.RemoveFriend(ctx, ev.Data, ev.UserID)
 		if err != nil {
 			log.Printf("failed to send message: %s", err)
 			h.sendErrorToUser(ev, err.Error())
 			return
 		}
-		if err = h.publishEvent(ctx, removeFriend, ev, toUserID); err != nil {
+		if err = h.publishEvent(ctx, "remove-friend", ev, toUserID); err != nil {
 			log.Printf("failed to publish event: %s", err)
 			return
 		}
-	case registerUser:
+	case kafka.RegisterUser:
 		dataMap, ok := ev.Data.(map[string]interface{})
 		if !ok {
 			log.Printf("wrong type: expected map, got %T", ev.Data)
@@ -90,7 +81,7 @@ func (h *Handler) HandleEvent(ctx context.Context, ev *models.SocketEvent) {
 		}
 
 		var userID int
-		if val, ok := dataMap["id"]; ok {
+		if val, ok := dataMap["user_id"]; ok {
 			switch v := val.(type) {
 			case float64:
 				userID = int(v)
