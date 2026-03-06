@@ -1,0 +1,5 @@
+port: "8001"
+
+redis:
+  addr: "redis:6379"
+  db: 0

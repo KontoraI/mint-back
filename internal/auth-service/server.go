@@ -1,0 +1,37 @@
+package authserver
+
+import (
+	"log"
+	"net"
+
+	"github.com/foruww/mint-back/internal/auth-service/handler"
+	authpb "github.com/foruww/mint-back/pkg/proto/auth"
+	"google.golang.org/grpc"
+)
+
+type Server struct {
+	authpb.UnimplementedAuthServiceServer
+}
+
+func NewServer() *Server {
+	return &Server{}
+}
+
+func RunServer(port string, handler *handler.Handler) {
+
+	lis, err := net.Listen("tcp", port)
+
+	if err != nil {
+		log.Fatalf("failed to listen: %v", err)
+	}
+
+	grpcServer := grpc.NewServer()
+
+	authpb.RegisterAuthServiceServer(grpcServer, handler)
+
+	if err := grpcServer.Serve(lis); err != nil {
+		log.Fatalf("failed to serve: %v", err)
+	}
+
+	log.Printf("gRPC сервер слушает порт %s\n", port)
+}

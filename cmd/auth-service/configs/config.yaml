@@ -1,0 +1,8 @@
+port: "50051"
+
+db:
+  host: "mint-db-auth"
+  port: "5432"
+  username: "auth_service"
+  dbname:   "auth_service"
+  sslmode: "disable"

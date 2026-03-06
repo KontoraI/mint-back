@@ -1,0 +1,472 @@
+basePath: /
+definitions:
+  authpb.User:
+    properties:
+      id:
+        type: integer
+      username:
+        type: string
+    type: object
+  handler.AuthResponse:
+    properties:
+      access_token:
+        type: string
+      user:
+        $ref: '#/definitions/authpb.User'
+    type: object
+  handler.ConfirmAvatarURLInput:
+    properties:
+      key:
+        example: avatars/0_1767650528.jpg
+        type: string
+    required:
+    - key
+    type: object
+  handler.ConfirmAvatarURLResponse:
+    properties:
+      avatar_url:
+        type: string
+      message:
+        type: string
+    type: object
+  handler.ErrorResponse:
+    properties:
+      error:
+        example: some error message
+        type: string
+    type: object
+  handler.FriendsResponse:
+    properties:
+      friends:
+        items:
+          $ref: '#/definitions/userpb.User'
+        type: array
+    type: object
+  handler.GetAvatarUploadURLResponse:
+    properties:
+      key:
+        example: avatars/0_1767650528.jpg
+        type: string
+      upload_url:
+        type: string
+    type: object
+  handler.GetUserSaltResponse:
+    properties:
+      client_salt:
+        type: string
+      server_salt:
+        type: string
+    type: object
+  handler.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  handler.RefreshResponse:
+    properties:
+      access_token:
+        type: string
+    type: object
+  handler.RefreshTokenInput:
+    properties:
+      device_id:
+        type: string
+    required:
+    - device_id
+    type: object
+  handler.SignInInput:
+    properties:
+      device_id:
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - device_id
+    - password
+    - username
+    type: object
+  handler.SignUpInput:
+    properties:
+      client_salt:
+        type: string
+      encrypted_key:
+        type: string
+      password_hash:
+        type: string
+      public_key:
+        type: string
+      server_salt:
+        type: string
+      username:
+        type: string
+    required:
+    - client_salt
+    - encrypted_key
+    - password_hash
+    - public_key
+    - server_salt
+    - username
+    type: object
+  handler.friendEventRequest:
+    properties:
+      event:
+        enum:
+        - request-friend(-in/out)
+        - accept-friend(-in/out)
+        - reject-accept(-in/out)
+        - reject-request(-in/out)
+        - remove-friend(-in/out)
+        example: user:request-friend
+        type: string
+      username:
+        example: alice
+        type: string
+    type: object
+  handler.friendEventResponse:
+    properties:
+      target:
+        example: bob
+        type: string
+    type: object
+  handler.socketErrorPayload:
+    properties:
+      action:
+        type: string
+      message:
+        type: string
+    type: object
+  userpb.User:
+    properties:
+      avatar_url:
+        type: string
+      id:
+        type: integer
+      username:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: API FOR HTTP REQUEST TO MINT SERVICES
+  title: MINT API
+  version: "1.0"
+paths:
+  /auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: get new tokens by refreshToken
+      parameters:
+      - description: Credentials for refresh
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/handler.RefreshTokenInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.RefreshResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: Refresh token
+      tags:
+      - auth
+  /auth/sign-in:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate user and get tokens
+      parameters:
+      - description: Credentials for login
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/handler.SignInInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.AuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: Login user
+      tags:
+      - auth
+  /auth/sign-up:
+    post:
+      consumes:
+      - application/json
+      description: Register new user
+      parameters:
+      - description: Credentials for registration
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/handler.SignUpInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.AuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: Register user
+      tags:
+      - auth
+  /auth/user/:username/salt:
+    post:
+      consumes:
+      - application/json
+      description: Get user salt for registration
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.GetUserSaltResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: get user salt
+      tags:
+      - auth
+  /avatar:
+    delete:
+      description: Delete avatar from user profile
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete avatar
+      tags:
+      - avatar
+  /avatar/confirm:
+    post:
+      consumes:
+      - application/json
+      description: Confirm uploaded avatar and set it to user profile
+      parameters:
+      - description: Credentials for confirm avatar
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/handler.ConfirmAvatarURLInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.ConfirmAvatarURLResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Confirm upload avatar
+      tags:
+      - avatar
+  /avatar/upload-url:
+    get:
+      description: Get presigned url to upload avatar to s3
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.GetAvatarUploadURLResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Get upload-url for avatar
+      tags:
+      - avatar
+  /friend/in-list:
+    get:
+      description: Get list of user incoming friends invites
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.FriendsResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Get User incoming invites
+      tags:
+      - friend
+  /friend/list:
+    get:
+      description: Get list of user friends
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.FriendsResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Get User friends list
+      tags:
+      - friend
+  /friend/out-list:
+    get:
+      description: Get list of user outgoing friends invites
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.FriendsResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - ApiKeyAuth: []
+      summary: Get User outgoing invites
+      tags:
+      - friend
+  /socket/friend/{event}:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        WebSocket events for managing friend relations via Socket.io.
+        Events are emitted from the client to the server using: `socket.emit(event, username)`.
+      parameters:
+      - description: Event Type
+        enum:
+        - request-friend
+        - accept-friend
+        - reject-accept
+        - reject-request
+        - remove-friend
+        in: path
+        name: event
+        required: true
+        type: string
+      - description: Event Data
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/handler.friendEventRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.friendEventResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.socketErrorPayload'
+      security:
+      - ApiKeyAuth: []
+      summary: Friend Events (Socket.io)
+      tags:
+      - socket-events
+swagger: "2.0"

@@ -1,0 +1,1 @@
+swag init -dir ./cmd/api-gateway,internal/api-gateway/handler,pkg/models,pkg/proto,internal/user-service/handler --parseInternal

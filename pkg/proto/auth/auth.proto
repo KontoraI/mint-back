@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package auth;
+
+option go_package = "./auth;authpb";
+
+service AuthService {
+    rpc SignUp(SignUpRequest) returns (SignUpResponse);
+    rpc SignIn(SignInRequest) returns (SignInResponse);
+    rpc GetUserSalt(GetUserSaltRequest) returns (GetUserSaltResponse);
+    rpc RefreshToken(RefreshTokenRequest) returns (RefreshTokenResponse);
+}
+message User {
+    int64 id = 1;
+    string username = 2;
+}
+
+message SignUpRequest {
+    string username = 1;
+    string passwordHash = 2;
+    string clientSalt = 4;
+    string serverSalt = 5;
+    string encryptedKey = 6;
+    string publicKey = 7;
+}
+message GetUserSaltRequest {
+    string username = 1;
+}
+
+message GetUserSaltResponse {
+    string serverSalt = 1;
+    string clientSalt = 2;
+}
+
+message SignUpResponse {}
+
+message SignInRequest {
+    string username = 1;
+    string passwordHash = 2;
+    string deviceID = 3;
+}
+
+message SignInResponse {
+    string access_token = 1;
+    string refresh_token = 2;
+    int64 expiresAtRefresh = 3;
+    User user = 4;
+    string encryptedKey = 5;
+    string publicKey = 6;
+}
+
+message RefreshTokenRequest {
+    string refresh_token = 1;
+    string deviceID = 2;
+}
+
+message RefreshTokenResponse {
+    string access_token = 1;
+    string refresh_token = 2;
+    int64 expiresAtRefresh = 4;
+}

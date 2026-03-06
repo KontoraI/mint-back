@@ -1,0 +1,12 @@
+port: "50052"
+
+db:
+  host: "mint-db-user"
+  port: "5432"
+  username: "user_service"
+  dbname:   "user_service"
+  sslmode: "disable"
+
+redis:
+  addr: "redis:6379"
+  db: 0
