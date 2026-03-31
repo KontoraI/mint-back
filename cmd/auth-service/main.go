@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"log"
 	"os"
 	"time"
@@ -11,7 +12,7 @@ import (
 	"github.com/KontoraI/mint-back/internal/auth-service/repository"
 	"github.com/KontoraI/mint-back/internal/auth-service/service"
 	"github.com/KontoraI/mint-back/pkg/kafka"
-	"github.com/jmoiron/sqlx"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/joho/godotenv"
 	_ "github.com/lib/pq"
 	"github.com/spf13/viper"
@@ -64,8 +65,8 @@ func initConfig() error {
 	return viper.ReadInConfig()
 }
 
-func waitForDB() *sqlx.DB {
-	var db *sqlx.DB
+func waitForDB() *pgxpool.Pool {
+	var db *pgxpool.Pool
 	var err error
 
 	maxRetries := 10
@@ -73,7 +74,7 @@ func waitForDB() *sqlx.DB {
 	retryDelay := 5
 
 	for i := 0; i < maxRetries; i++ {
-		db, err = repository.NewPostgresDB(repository.Config{
+		db, err = repository.NewPostgresDB(context.Background(), repository.Config{
 			Host:     viper.GetString("db.host"),
 			Port:     viper.GetString("db.port"),
 			Username: viper.GetString("db.username"),
@@ -84,7 +85,7 @@ func waitForDB() *sqlx.DB {
 
 		if err == nil {
 
-			if pingErr := db.Ping(); pingErr == nil {
+			if pingErr := db.Ping(context.Background()); pingErr == nil {
 				log.Println("Database is ready")
 				return db
 			} else {
@@ -96,6 +97,10 @@ func waitForDB() *sqlx.DB {
 
 		log.Printf("Retrying to connect to database (%d/%d)...", i+1, maxRetries)
 		time.Sleep(time.Duration(retryDelay) * time.Second)
+
+		if db != nil {
+			db.Close()
+		}
 	}
 
 	log.Fatalf("Could not connect to the database after %d attempts", maxRetries)

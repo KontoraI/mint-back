@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/KontoraI/mint-back/pkg/models"
-	"github.com/jmoiron/sqlx"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type Authorization interface {
@@ -24,7 +24,7 @@ type Repository struct {
 	User
 }
 
-func NewRepository(db *sqlx.DB) *Repository {
+func NewRepository(db *pgxpool.Pool) *Repository {
 	return &Repository{
 		Authorization: NewAuthPostgres(db),
 		User:          NewUserPostgres(db),

@@ -3,20 +3,20 @@ package repository
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
-	"fmt"
 	"strings"
+
+	_ "embed"
 
 	"github.com/KontoraI/mint-back/pkg/errdefs"
 	"github.com/KontoraI/mint-back/pkg/models"
-	"github.com/jmoiron/sqlx"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type AuthPostgres struct {
-	db *sqlx.DB
+	db *pgxpool.Pool
 }
 
-func NewAuthPostgres(db *sqlx.DB) *AuthPostgres {
+func NewAuthPostgres(db *pgxpool.Pool) *AuthPostgres {
 	return &AuthPostgres{db}
 }
 
@@ -25,10 +25,27 @@ type DeviceToken struct {
 	ExpiresAt int64  `json:"expires_at"`
 }
 
+//go:embed queries/create_user.sql
+var createUserQuery string
+
+//go:embed queries/get_user_salt.sql
+var getUserSaltQuery string
+
+//go:embed queries/check_user_credentials.sql
+var checkUserCredentialsQuery string
+
+//go:embed queries/get_user_by_id.sql
+var getUserByIDQuery string
+
+//go:embed queries/get_user_keys.sql
+var getUserKeysQuery string
+
+//go:embed queries/save_refresh_token.sql
+var saveRefreshTokenQuery string
+
 func (r *AuthPostgres) CreateUser(ctx context.Context, username, passwordHash, clientSalt, serverSalt, encryptedKey, publicKey string) (int, error) {
 	var id int
-	query := fmt.Sprintf("INSERT INTO %s (username, password_hash, client_salt, server_salt, encrypted_key, public_key) values ($1, $2, $3, $4, $5, $6) RETURNING id", usersTable)
-	row := r.db.QueryRowContext(ctx, query, username, passwordHash, clientSalt, serverSalt, encryptedKey, publicKey)
+	row := r.db.QueryRow(ctx, createUserQuery, username, passwordHash, clientSalt, serverSalt, encryptedKey, publicKey)
 
 	if err := row.Scan(&id); err != nil {
 		if strings.Contains(err.Error(), "duplicate key") {
@@ -41,8 +58,7 @@ func (r *AuthPostgres) CreateUser(ctx context.Context, username, passwordHash, c
 
 func (r *AuthPostgres) GetUserSalt(ctx context.Context, username string) (string, string, error) {
 	var clientSalt, serverSalt string
-	query := fmt.Sprintf("SELECT client_salt, server_salt FROM %s where username = $1", usersTable)
-	row := r.db.QueryRowContext(ctx, query, username)
+	row := r.db.QueryRow(ctx, getUserSaltQuery, username)
 
 	if err := row.Scan(&clientSalt, &serverSalt); err != nil {
 		return "", "", errdefs.ErrUserNotFound
@@ -53,8 +69,7 @@ func (r *AuthPostgres) GetUserSalt(ctx context.Context, username string) (string
 
 func (r *AuthPostgres) CheckUserCredentials(ctx context.Context, username, passwordHash string) (int, error) {
 	var id int
-	query := fmt.Sprintf("SELECT id FROM %s where username = $1 AND password_hash = $2", usersTable)
-	row := r.db.QueryRowContext(ctx, query, username, passwordHash)
+	row := r.db.QueryRow(ctx, checkUserCredentialsQuery, username, passwordHash)
 
 	if err := row.Scan(&id); err != nil {
 		return 0, errdefs.ErrWrongCredentials
@@ -65,8 +80,7 @@ func (r *AuthPostgres) CheckUserCredentials(ctx context.Context, username, passw
 
 func (r *AuthPostgres) GetUserByID(ctx context.Context, id int) (models.User, error) {
 	var user models.User
-	query := fmt.Sprintf("SELECT username, avatar_path FROM %s where id = $1", usersTable)
-	err := r.db.QueryRowContext(ctx, query, id).Scan(&user)
+	err := r.db.QueryRow(ctx, getUserByIDQuery, id).Scan(&user)
 
 	if err != nil {
 		return models.User{}, errdefs.ErrWrongCredentials
@@ -77,8 +91,7 @@ func (r *AuthPostgres) GetUserByID(ctx context.Context, id int) (models.User, er
 
 func (r *AuthPostgres) GetUserKeys(ctx context.Context, username, passwordHash string) (string, string, error) {
 	var encryptedKey, publicKey string
-	query := fmt.Sprintf("SELECT encrypted_key, public_key FROM %s where username = $1 AND password_hash = $2", usersTable)
-	err := r.db.QueryRowContext(ctx, query, username).Scan(&encryptedKey, &publicKey)
+	err := r.db.QueryRow(ctx, getUserKeysQuery, username).Scan(&encryptedKey, &publicKey)
 
 	if err != nil {
 		if err == sql.ErrNoRows {
@@ -96,13 +109,6 @@ func (r *AuthPostgres) SaveRefreshToken(ctx context.Context, userID int, deviceI
 		deviceID: {Token: refreshToken, ExpiresAt: expiresAt},
 	}
 
-	devicesJSON, err := json.Marshal(devices)
-	if err != nil {
-		return err
-	}
-
-	query := fmt.Sprintf("INSERT INTO %s (user_id, devices) VALUES ($1, $2) ON CONFLICT (user_id) DO  UPDATE SET devices = %s.devices || $2::jsonb", refreshTokensTable, refreshTokensTable)
-	_, err = r.db.ExecContext(ctx, query, userID, devicesJSON)
-
+	_, err := r.db.Exec(ctx, saveRefreshTokenQuery, userID, devices)
 	return err
 }

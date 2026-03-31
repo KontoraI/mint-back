@@ -9,7 +9,10 @@ import (
 
 type Chat interface {
 	CreateChat(ctx context.Context, userID int, title string) (models.Chat, error)
-	SendMessage(ctx context.Context, userID int, chatID int64, title string) (models.Message, []int, error)
+	SendMessage(ctx context.Context, userID int, chatID int64, title string) (models.Message, models.Users, error)
+	GetUserChats(ctx context.Context, userID int) (models.Chats, error)
+	GetChatMessages(ctx context.Context, chatId int64) (models.Messages, error)
+	JoinChat(ctx context.Context, chatID int64, userID int) (models.Chat, error)
 }
 
 type User interface {

@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/KontoraI/mint-back/pkg/models"
-	"github.com/jmoiron/sqlx"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type UserFriendRequests interface {
@@ -13,9 +13,9 @@ type UserFriendRequests interface {
 	RejectAccept(ctx context.Context, username string, fromUserID int) (int, error)
 	RejectRequest(ctx context.Context, username string, fromUserID int) (int, error)
 	RemoveFriend(ctx context.Context, username string, fromUserID int) (int, error)
-	GetUserFriendOutList(ctx context.Context, userID int) ([]models.User, error)
-	GetUserFriendInList(ctx context.Context, userID int) ([]models.User, error)
-	GetUserFriendList(ctx context.Context, userID int) ([]models.User, error)
+	GetUserFriendOutList(ctx context.Context, userID int) (models.Users, error)
+	GetUserFriendInList(ctx context.Context, userID int) (models.Users, error)
+	GetUserFriendList(ctx context.Context, userID int) (models.Users, error)
 }
 
 type User interface {
@@ -30,7 +30,7 @@ type Repository struct {
 	User
 }
 
-func NewRepository(db *sqlx.DB) *Repository {
+func NewRepository(db *pgxpool.Pool) *Repository {
 	return &Repository{
 		UserFriendRequests: NewUserFriendsPostgres(db),
 		User:               NewUserPostgres(db),

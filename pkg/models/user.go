@@ -2,6 +2,7 @@ package models
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/KontoraI/mint-back/pkg/constants"
 	commonpb "github.com/KontoraI/mint-back/pkg/proto/common"
@@ -17,8 +18,18 @@ type User struct {
 	ServerSalt   string `json:"server_salt" db:"server_salt"`
 	ClientSalt   string `json:"client_salt" db:"client_salt"`
 }
+type Users []User
 
-func getUserWithURL(protoUser *commonpb.User) User {
+type RefreshSession struct {
+	ID        int64     `db:"id"`
+	UserID    int       `db:"user_id"`
+	DeviceID  string    `db:"device_id"`
+	TokenHash string    `db:"token_hash"`
+	ExpiresAt time.Time `db:"expires_at"`
+	CreatedAt time.Time `db:"created_at"`
+}
+
+func getUserFromProtoWithURL(protoUser *commonpb.User) User {
 	var user User
 	if protoUser.AvatarPath != "" {
 		protoUser.AvatarPath = fmt.Sprintf("%s/%s/%s", constants.S3Endpoint, constants.S3Bucket, protoUser.AvatarPath)
@@ -46,7 +57,7 @@ func MapProtoToUser(pb *commonpb.User) *User {
 		return nil
 	}
 
-	user := getUserWithURL(pb)
+	user := getUserFromProtoWithURL(pb)
 	return &user
 
 }

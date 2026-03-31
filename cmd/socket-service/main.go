@@ -33,7 +33,6 @@ func main() {
 		DB:       viper.GetInt("redis.db"),
 	})
 
-	// Create socket-server topic for receiving responses from other services
 	kafka.CreateTopic(broker, topic)
 
 	producer, err := kafka.GetSyncProducer([]string{broker})
@@ -46,8 +45,6 @@ func main() {
 		log.Fatal(err)
 	}
 
-	// socket-service receives socket events from clients and publishes them to appropriate service topics
-	// socket-service also listens to socket-server topic to receive responses and sends them back to clients
 	srv := socket.NewSocketServer(producer, rdb)
 	socket.StartConsumer(consumer, srv, rdb, topic, 0)
 	socket.RunServer(srv, viper.GetString("port"))

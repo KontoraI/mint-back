@@ -31,7 +31,7 @@ func (h *Handler) getFriendsOutList(c *gin.Context) {
 	}
 
 	c.JSON(200, FriendsResponse{
-		Friends: getFriendsWithURL(resp.Friends),
+		Friends: friendsFromProto(resp.Friends),
 	})
 }
 
@@ -58,7 +58,7 @@ func (h *Handler) getFriendsInList(c *gin.Context) {
 	}
 
 	c.JSON(200, FriendsResponse{
-		Friends: getFriendsWithURL(resp.Friends),
+		Friends: friendsFromProto(resp.Friends),
 	})
 }
 
@@ -87,13 +87,13 @@ func (h *Handler) getFriendsList(c *gin.Context) {
 	}
 
 	c.JSON(200, FriendsResponse{
-		Friends: getFriendsWithURL(resp.Friends),
+		Friends: friendsFromProto(resp.Friends),
 	})
 }
 
-func getFriendsWithURL(protoFriends []*commonpb.User) []models.User {
+func friendsFromProto(protoFriends []*commonpb.User) models.Users {
 
-	respFriends := make([]models.User, len(protoFriends))
+	respFriends := make(models.Users, len(protoFriends))
 
 	for i, friend := range protoFriends {
 		respFriends[i] = *models.MapProtoToUser(friend)

@@ -509,25 +509,20 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "authpb.User": {
-            "type": "object",
-            "properties": {
-                "id": {
-                    "type": "integer"
-                },
-                "username": {
-                    "type": "string"
-                }
-            }
-        },
         "handler.AuthResponse": {
             "type": "object",
             "properties": {
                 "access_token": {
                     "type": "string"
                 },
+                "encrypted_key": {
+                    "type": "string"
+                },
+                "public_key": {
+                    "type": "string"
+                },
                 "user": {
-                    "$ref": "#/definitions/authpb.User"
+                    "$ref": "#/definitions/models.User"
                 }
             }
         },
@@ -569,7 +564,7 @@ const docTemplate = `{
                 "friends": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/userpb.User"
+                        "$ref": "#/definitions/models.User"
                     }
                 }
             }
@@ -714,14 +709,26 @@ const docTemplate = `{
                 }
             }
         },
-        "userpb.User": {
+        "models.User": {
             "type": "object",
             "properties": {
-                "avatar_url": {
+                "avatar_path": {
+                    "type": "string"
+                },
+                "client_salt": {
+                    "type": "string"
+                },
+                "encrypted_key": {
                     "type": "string"
                 },
                 "id": {
                     "type": "integer"
+                },
+                "public_key": {
+                    "type": "string"
+                },
+                "server_salt": {
+                    "type": "string"
                 },
                 "username": {
                     "type": "string"

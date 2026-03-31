@@ -13,9 +13,9 @@ type UserFriendRequests interface {
 	RejectAccept(ctx context.Context, data interface{}, userID int) (int, error)
 	RejectRequest(ctx context.Context, data interface{}, userID int) (int, error)
 	RemoveFriend(ctx context.Context, data interface{}, userID int) (int, error)
-	GetUserFriendOutList(ctx context.Context, userID int) ([]models.User, error)
-	GetUserFriendInList(ctx context.Context, userID int) ([]models.User, error)
-	GetUserFriendList(ctx context.Context, userID int) ([]models.User, error)
+	GetUserFriendOutList(ctx context.Context, userID int) (models.Users, error)
+	GetUserFriendInList(ctx context.Context, userID int) (models.Users, error)
+	GetUserFriendList(ctx context.Context, userID int) (models.Users, error)
 }
 
 type User interface {

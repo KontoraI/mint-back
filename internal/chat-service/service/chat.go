@@ -30,64 +30,43 @@ func (s *ChatService) CreateChat(ctx context.Context, userID int, title string) 
 		return models.Chat{}, err
 	}
 
-	messages, err := s.repo.GetChatMessages(ctx, chatID)
-	if err != nil {
-		return models.Chat{}, err
-	}
-
-	getSenderInfo(&members, &messages)
-
 	return models.Chat{
 		ID:           chatID,
 		Title:        title,
 		Members:      members,
 		MembersCount: len(members),
-		Messages:     messages,
 	}, nil
 }
 
-func (s *ChatService) SendMessage(ctx context.Context, userID int, chatID int64, title string) (models.Message, []int, error) {
-
-	var meebmersID []int
+func (s *ChatService) SendMessage(ctx context.Context, userID int, chatID int64, title string) (models.Message, models.Users, error) {
 
 	message, err := s.repo.SendMessage(ctx, userID, chatID, title)
 	if err != nil {
-		return models.Message{}, meebmersID, err
+		return models.Message{}, models.Users{}, err
 	}
 
 	chatUsers, err := s.repo.GetChatUsers(ctx, chatID)
 	if err != nil {
-		return models.Message{}, meebmersID, err
+		return models.Message{}, models.Users{}, err
 	}
 
-	meebmersID = getUsersID(chatUsers)
-
-	return message, meebmersID, err
+	return message, chatUsers, err
 
 }
 
-func getUsersID(users []models.User) []int {
-	var ids []int
-
-	for _, v := range users {
-		ids = append(ids, v.ID)
+func (s *ChatService) GetUserChats(ctx context.Context, userID int) (models.Chats, error) {
+	chats, err := s.repo.GetUserChats(ctx, userID)
+	if err != nil {
+		return nil, err
 	}
 
-	return ids
+	return chats, nil
 }
 
-func getSenderInfo(members *[]models.User, messages *[]models.Message) {
-	userMap := make(map[int]models.User)
-	for _, u := range *members {
-		userMap[u.ID] = u
-	}
+func (s *ChatService) GetChatMessages(ctx context.Context, chatID int64) (models.Messages, error) {
+	return s.repo.GetChatMessages(ctx, chatID)
+}
 
-	for i := range *messages {
-		senderID := (*messages)[i].SenderID
-
-		if user, ok := userMap[senderID]; ok {
-			(*messages)[i].Sender.AvatarPath = user.AvatarPath
-			(*messages)[i].Sender.Username = user.Username
-		}
-	}
+func (s *ChatService) JoinChat(ctx context.Context, chatID int64, userID int) (models.Chat, error) {
+	return s.repo.JoinChat(ctx, chatID, userID)
 }

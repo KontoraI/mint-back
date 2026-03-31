@@ -25,7 +25,7 @@ func (h *Handler) HandleEvent(ctx context.Context, ev *models.SocketEvent) {
 			h.sendErrorToUser(ev, err.Error())
 			return
 		}
-		if err := h.publishEvent(ctx, "request-friend", ev, toUserID); err != nil {
+		if err := h.publishEvent("request-friend", ev, toUserID); err != nil {
 			log.Printf("failed to publish event: %s", err)
 			return
 		}
@@ -36,7 +36,7 @@ func (h *Handler) HandleEvent(ctx context.Context, ev *models.SocketEvent) {
 			h.sendErrorToUser(ev, err.Error())
 			return
 		}
-		if err := h.publishEvent(ctx, "accept-friend", ev, toUserID); err != nil {
+		if err := h.publishEvent("accept-friend", ev, toUserID); err != nil {
 			log.Printf("failed to publish event: %s", err)
 			return
 		}
@@ -47,7 +47,7 @@ func (h *Handler) HandleEvent(ctx context.Context, ev *models.SocketEvent) {
 			h.sendErrorToUser(ev, err.Error())
 			return
 		}
-		if err := h.publishEvent(ctx, "reject-accept", ev, toUserID); err != nil {
+		if err := h.publishEvent("reject-accept", ev, toUserID); err != nil {
 			log.Printf("failed to publish event: %s", err)
 			return
 		}
@@ -58,7 +58,7 @@ func (h *Handler) HandleEvent(ctx context.Context, ev *models.SocketEvent) {
 			h.sendErrorToUser(ev, err.Error())
 			return
 		}
-		if err := h.publishEvent(ctx, "reject-request", ev, toUserID); err != nil {
+		if err := h.publishEvent("reject-request", ev, toUserID); err != nil {
 			log.Printf("failed to publish event: %s", err)
 			return
 		}
@@ -69,7 +69,7 @@ func (h *Handler) HandleEvent(ctx context.Context, ev *models.SocketEvent) {
 			h.sendErrorToUser(ev, err.Error())
 			return
 		}
-		if err = h.publishEvent(ctx, "remove-friend", ev, toUserID); err != nil {
+		if err = h.publishEvent("remove-friend", ev, toUserID); err != nil {
 			log.Printf("failed to publish event: %s", err)
 			return
 		}
@@ -111,7 +111,7 @@ func (h *Handler) HandleEvent(ctx context.Context, ev *models.SocketEvent) {
 	}
 }
 
-func (h *Handler) publishEvent(ctx context.Context, eventName string, ev *models.SocketEvent, toUserID int) error {
+func (h *Handler) publishEvent(eventName string, ev *models.SocketEvent, toUserID int) error {
 
 	targetUsername := ev.Data.(string)
 	log.Printf("Publishing event '%s' from user '%s' w ID %d \tto user '%s' w ID %d", eventName, ev.Username, ev.UserID, targetUsername, toUserID)

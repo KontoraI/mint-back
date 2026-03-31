@@ -13,4 +13,5 @@ var (
 	ErrUsernameIsNotString  = errors.New("Username is not string")                 // Username is not string
 	ErrAlreadyFriends       = errors.New("Users already friends")                  // Users already friends
 	ErrUserNotFound         = errors.New("User not found")                         // User not found
+	ErrWrongChatID          = errors.New("Wrong chat ID")
 )

@@ -71,14 +71,14 @@ func (s *UserFriendsService) RejectRequest(ctx context.Context, data interface{}
 	return s.repo.RejectRequest(ctx, name, userID)
 }
 
-func (s *UserFriendsService) GetUserFriendOutList(ctx context.Context, userID int) ([]models.User, error) {
+func (s *UserFriendsService) GetUserFriendOutList(ctx context.Context, userID int) (models.Users, error) {
 	return s.repo.GetUserFriendOutList(ctx, userID)
 }
 
-func (s *UserFriendsService) GetUserFriendInList(ctx context.Context, userID int) ([]models.User, error) {
+func (s *UserFriendsService) GetUserFriendInList(ctx context.Context, userID int) (models.Users, error) {
 	return s.repo.GetUserFriendInList(ctx, userID)
 }
 
-func (s *UserFriendsService) GetUserFriendList(ctx context.Context, userID int) ([]models.User, error) {
+func (s *UserFriendsService) GetUserFriendList(ctx context.Context, userID int) (models.Users, error) {
 	return s.repo.GetUserFriendList(ctx, userID)
 }

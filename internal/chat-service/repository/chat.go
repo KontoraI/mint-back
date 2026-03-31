@@ -4,109 +4,120 @@ import (
 	"context"
 	"fmt"
 
+	_ "embed"
+
 	"github.com/KontoraI/mint-back/pkg/models"
-	"github.com/jmoiron/sqlx"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type ChatPostgres struct {
-	db *sqlx.DB
+	db *pgxpool.Pool
 }
 
-func NewChatPostgres(db *sqlx.DB) *ChatPostgres {
+func NewChatPostgres(db *pgxpool.Pool) *ChatPostgres {
 	return &ChatPostgres{db}
 }
 
-func (r *ChatPostgres) CreateChat(ctx context.Context, title string) (int64, error) {
+//go:embed queries/create_chat.sql
+var createChatQuery string
 
+//go:embed queries/add_user_to_chat.sql
+var addUserToChatQuery string
+
+//go:embed queries/get_chat_users.sql
+var getChatUsersQuery string
+
+//go:embed queries/get_chat_messages.sql
+var getChatMessagesQuery string
+
+//go:embed queries/get_user_chats.sql
+var getUserChatsQuery string
+
+//go:embed queries/send_message.sql
+var sendMessageQuery string
+
+//go:embed queries/join_chat.sql
+var joinChatQuery string
+
+func (r *ChatPostgres) CreateChat(ctx context.Context, title string) (int64, error) {
 	var chatID int64
 
-	query := fmt.Sprintf("INSERT INTO %s (title) values ($1) RETURNING id", chatTable)
-
-	err := r.db.QueryRowContext(ctx, query, title).Scan(&chatID)
-	if err != nil {
-		return 0, err
-	}
-
-	return chatID, nil
+	err := r.db.QueryRow(ctx, createChatQuery, title).Scan(&chatID)
+	return chatID, err
 }
 
 func (r *ChatPostgres) AddUserToChat(ctx context.Context, userID int, chatID int64) error {
-	query := fmt.Sprintf("INSERT INTO %s (chat_id, user_id) values ($1, $2) ON CONFLICT (chat_id, user_id) DO NOTHING", chatMembersTable)
 
-	_, err := r.db.ExecContext(ctx, query, chatID, userID)
-
+	_, err := r.db.Exec(ctx, addUserToChatQuery, chatID, userID)
 	return err
 }
 
-func (r *ChatPostgres) GetChatUsers(ctx context.Context, chatID int64) ([]models.User, error) {
-	var members []models.User
+func (r *ChatPostgres) GetChatUsers(ctx context.Context, chatID int64) (models.Users, error) {
 
-	query := fmt.Sprintf(`
-        SELECT u.* 
-        FROM %s u
-        JOIN %s cm ON u.id = cm.user_id
-        WHERE cm.chat_id = $1
-    `, usersTable, chatMembersTable)
-
-	err := r.db.SelectContext(ctx, &members, query, chatID)
+	rows, err := r.db.Query(ctx, getChatUsersQuery, chatID)
 	if err != nil {
 		return nil, err
 	}
+	defer rows.Close()
 
-	return members, nil
+	return pgx.CollectRows(rows, pgx.RowToStructByName[models.User])
 }
 
-func (r *ChatPostgres) GetChatMessages(ctx context.Context, chatID int64) ([]models.Message, error) {
-	var messages []models.Message
-
-	query := fmt.Sprintf(`
-		SELECT * FROM %s
-		WHERE chat_id = $1
-		ORDER BY created_at DESC
-	`, messagesTable)
-
-	err := r.db.SelectContext(ctx, &messages, query, chatID)
+func (r *ChatPostgres) GetChatMessages(ctx context.Context, chatID int64) (models.Messages, error) {
+	rows, err := r.db.Query(ctx, getChatMessagesQuery, chatID)
 	if err != nil {
 		return nil, err
 	}
+	defer rows.Close()
 
-	return messages, nil
+	return pgx.CollectRows(rows, pgx.RowToAddrOfStructByName[models.Message])
 }
 
-func (r *ChatPostgres) SendMessage(ctx context.Context, userID int, chatID int64, title string) (models.Message, error) {
-	type messageRow struct {
-		models.Message
-		Username   string `db:"username"`
-		AvatarPath string `db:"avatar_path"`
-	}
+func (r *ChatPostgres) SendMessage(ctx context.Context, userID int, chat_id int64, title string) (models.Message, error) {
+	var msg models.Message
 
-	var row messageRow
+	err := r.db.QueryRow(ctx, sendMessageQuery, userID, chat_id, title).Scan(
+		&msg.ID,
+		&msg.ChatID,
+		&msg.SenderID,
+		&msg.Title,
+		&msg.CreatedAt,
+		&msg.Sender,
+	)
 
-	query := fmt.Sprintf(`
-	WITH inserted_msg AS (
-		INSERT INTO %s (sender_id, chat_id, title) 
-		VALUES ($1, $2, $3) 
-		RETURNING id, sender_id, created_at, title
-    	)
-    	SELECT 
-		m.id, 
-		m.created_at, 
-		u.username, 
-		u.avatar_path 
-    	FROM inserted_msg m
-    	JOIN %s u ON m.sender_id = u.id
-		`, messagesTable, usersTable)
-
-	err := r.db.Get(&row, query, userID, chatID, title)
 	if err != nil {
-		return models.Message{}, err
+		return models.Message{}, fmt.Errorf("send message scan: %w", err)
 	}
 
-	message := row.Message
-	message.Sender = models.User{
-		Username:   row.Username,
-		AvatarPath: row.AvatarPath,
+	return msg, nil
+}
+
+func (r *ChatPostgres) GetUserChats(ctx context.Context, userID int) (models.Chats, error) {
+	rows, err := r.db.Query(ctx, getUserChatsQuery, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	return pgx.CollectRows(rows, pgx.RowToStructByName[models.Chat])
+}
+
+func (r *ChatPostgres) JoinChat(ctx context.Context, chatID int64, userID int) (models.Chat, error) {
+	var chat models.Chat
+
+	err := r.db.QueryRow(ctx, joinChatQuery, chatID, userID).Scan(
+		&chat.ID,
+		&chat.Title,
+		&chat.Members,
+		&chat.MembersCount,
+		&chat.LastMessage,
+		&chat.Messages,
+	)
+
+	if err != nil {
+		return models.Chat{}, fmt.Errorf("scan join chat: %w", err)
 	}
 
-	return message, nil
+	return chat, nil
 }

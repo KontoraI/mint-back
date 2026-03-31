@@ -1,18 +1,15 @@
 basePath: /
 definitions:
-  authpb.User:
-    properties:
-      id:
-        type: integer
-      username:
-        type: string
-    type: object
   handler.AuthResponse:
     properties:
       access_token:
         type: string
+      encrypted_key:
+        type: string
+      public_key:
+        type: string
       user:
-        $ref: '#/definitions/authpb.User'
+        $ref: '#/definitions/models.User'
     type: object
   handler.ConfirmAvatarURLInput:
     properties:
@@ -39,7 +36,7 @@ definitions:
     properties:
       friends:
         items:
-          $ref: '#/definitions/userpb.User'
+          $ref: '#/definitions/models.User'
         type: array
     type: object
   handler.GetAvatarUploadURLResponse:
@@ -137,12 +134,20 @@ definitions:
       message:
         type: string
     type: object
-  userpb.User:
+  models.User:
     properties:
-      avatar_url:
+      avatar_path:
+        type: string
+      client_salt:
+        type: string
+      encrypted_key:
         type: string
       id:
         type: integer
+      public_key:
+        type: string
+      server_salt:
+        type: string
       username:
         type: string
     type: object

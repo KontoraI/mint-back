@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"log"
 	"strconv"
+	"time"
 
 	_ "github.com/KontoraI/mint-back/docs"
 
@@ -82,6 +83,24 @@ func (h *Handler) HandleEvent(ctx context.Context, ev *models.SocketEvent) {
 
 	default:
 		log.Println("Unhandled event:", ev.Event)
+	}
+}
+
+func (h *Handler) publishMessageEvent(ev *models.SocketEvent) {
+	tempCtx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+	clientID, err := h.rdb.Get(tempCtx, ev.Username).Result()
+	log.Printf("[REDIS][GET] username=%s socketID=%s err=%v", ev.Username, clientID, err)
+	if err != nil {
+		log.Printf("Failed to get client ID from Redis: %s", err)
+	}
+
+	ev.ClientID = clientID
+
+	err = kafka.PublishEvent(h.producer, *ev)
+	if err != nil {
+		log.Printf("Failed to send message: %s", err)
+		h.sendErrorToUser(ev, err.Error())
 	}
 }
 

@@ -33,8 +33,7 @@ type CreateChatRequest struct {
 }
 
 type SendMessageRequest struct {
-	Title  string `json:"title" binding:"required"`
-	ChatID int64  `json:"chat_id" binding:"required"`
+	Title string `json:"title" binding:"required"`
 }
 
 // ## RESPONSES ## \\
@@ -69,7 +68,7 @@ type GetAvatarUploadURLResponse struct {
 }
 
 type FriendsResponse struct {
-	Friends []models.User `json:"friends"`
+	Friends models.Users `json:"friends"`
 }
 
 type GetUserSaltResponse struct {
@@ -83,4 +82,16 @@ type CreateChatReponse struct {
 
 type SendMessageRsponse struct {
 	Message models.Message `json:"message"`
+}
+
+type GetUsersChatsResponse struct {
+	Chats models.Chats `json:"chats"`
+}
+
+type GetChatMessagesRespomse struct {
+	Messages models.Messages `json:"messages"`
+}
+
+type JoinChatResponse struct {
+	Chat models.Chat `jsob:"messages"`
 }
